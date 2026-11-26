@@ -1,0 +1,208 @@
+/* KARTO WHITE identity: white + cream, chocolate/farm-soil, fried-potato gold with crinkle texture */
+@import url("karto-fonts.css");
+:root{
+  --cream:#FFFFFF;--cream-d:#F7F2E6;--paper:#FFFFFF;--line:#EDE5D3;--line-2:#E8DFC9;
+  --green:#49352A;--green-l:#6B5243;--green-d:#2E211A;
+  --yellow:#E6AC45;--yellow-l:#F3E3BD;--orange:#D99A3A;--orange-d:#B9772A;--red:#49352A;--red-d:#2E211A;
+  --ink:#2E211A;--ink-2:#7A6656;
+  --gold-a:#F2C66A;--gold-b:#E6AC45;--gold-c:#C98A2C;
+  --soft:0 18px 40px -24px rgba(46,33,26,.35);--pop:0 12px 26px -16px rgba(46,33,26,.4);
+  --display:"Baloo 2","Lalezar","Nunito",system-ui,sans-serif;
+  --body:"Nunito","Tajawal",system-ui,sans-serif;
+}
+html,body{background:#fff!important}
+body{font-family:var(--body)}
+h1,h2,h3,h4,.kicker,.btn,.price{font-family:var(--display)}
+/* --- bars: clean white with a soft shadow, like a pill menu --- */
+.nav,.app__top,.st-bar,.kl-top{background:rgba(255,255,255,.94)!important;backdrop-filter:blur(10px);color:var(--ink)!important;border-bottom:0!important;box-shadow:0 8px 24px -18px rgba(46,33,26,.35)!important;position:relative}
+.footer{background:#F7F2E6!important;color:var(--ink)!important;margin-top:24px;border-top:0}
+.nav *,.app__top *,.st-bar *,.kl-top h1,.kl-top p,.footer *{color:var(--ink)!important}
+.nav__links{background:#F5F0E4;border-radius:999px;padding:5px;gap:2px!important}
+.nav__links a{border-radius:999px;padding:9px 18px!important;font-family:var(--display);font-weight:700;transition:background .2s,color .2s}
+.nav__links a:hover{background:var(--red)!important;color:#fff!important}
+.nav .btn,.nav__right .btn{background:var(--red)!important;color:#fff!important;border:0!important;box-shadow:0 10px 20px -10px rgba(73,53,42,.7)!important}
+.checker,.kl-check{display:none!important}
+.ad-side{background:#fff!important;color:var(--ink)!important;border-inline-end:1px solid var(--line)}
+.ad-side *{color:inherit}
+/* --- official logo --- */
+.logo>svg,.logo>img{display:none!important}
+.logo__word,.kl-logo{font-size:0!important;-webkit-text-stroke:0!important;text-shadow:none!important;color:transparent!important;display:inline-block!important;width:1.5em;height:1em;background:url("karto-logo.png") no-repeat center/contain}
+.logo{font-size:58px}
+.logo__word{font-size:inherit!important;width:1.5em;height:1em}
+.kl-logo{width:96px;height:64px}
+.app__top .logo{font-size:44px}
+/* --- hero: white with yellow blobs, big product family --- */
+.hero{background:#fff!important;color:var(--ink)!important;overflow:hidden}
+.hero::before{content:"";position:absolute;width:520px;height:520px;right:-120px;top:-140px;border-radius:46% 54% 60% 40%/50% 45% 55% 50%;background:var(--yellow-l)!important;opacity:.7;z-index:0}
+.hero::after{background:transparent!important}
+.hero__blob{background:var(--yellow-l)!important;opacity:.55}
+.hero h1,.hero__title{color:var(--red)!important;font-family:var(--display)!important;letter-spacing:-.01em}
+.hero em,.hero i{color:var(--yellow)!important;-webkit-text-stroke:0;text-shadow:0 3px 0 var(--red-d)}
+.hero__lead{color:var(--ink-2)!important}
+.hero__photo{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.hero__photo--b,.hero__sticker{display:none!important}
+.hero__photo--a{transform:none!important;width:min(640px,100%)!important;inset:auto!important;position:relative!important}
+.hero__photo--a img{width:100%;height:auto;mix-blend-mode:multiply;filter:drop-shadow(0 26px 30px rgba(46,33,26,.18))}
+.hero__mascot{inset-inline-end:2%!important;top:-4%!important}
+.hero__mascot img{width:96px!important;height:auto!important}
+.hero__stats b{color:var(--red)!important}
+.marquee{background:var(--red)!important;color:#fff!important}
+.marquee *{color:#fff!important}
+.promo,.builder-hero{background:linear-gradient(135deg,#FFF6DC,#FFE6A6)!important;color:var(--ink)!important}
+.promo *{color:var(--ink)!important}
+.promo img,.serve__card img,.size img,.story__img img,.list-card img,.addon img,.tv__photo img{mix-blend-mode:multiply}
+.btn{border-radius:999px!important}
+.btn--green,.btn--yellow{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important;box-shadow:0 10px 22px -12px rgba(73,53,42,.75)!important}
+.btn--ghost,.btn--line{background:#fff!important;color:var(--red)!important;border:2px solid var(--red)!important}
+.section h2,.section__head h2{color:var(--red)!important}
+.kicker{color:var(--orange-d)!important}
+/* --- TV: white, clear --- */
+.tv{background:#fff!important;color:var(--ink)!important}
+.tv *{text-shadow:none}
+/* --- prices always LTR "18,000" --- */
+.price,.money,[data-money]{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+/* --- tidy: no overlaps --- */
+img{max-width:100%}
+
+/* staff screens */
+.st{background:#fff!important}
+.st-login{background:radial-gradient(circle at 15% 10%,#FFF1CF 0,transparent 45%),radial-gradient(circle at 90% 90%,#FFF4DA 0,transparent 40%),#fff!important}
+.st-login__card,.kl-box{background:#fff!important;border:1px solid var(--line)!important;box-shadow:0 30px 60px -30px rgba(80,50,10,.35)!important}
+/* TV: white & clear */
+.tv-size{background:#fff!important;color:var(--ink)!important;border:1.5px solid var(--line-2)!important;box-shadow:var(--soft)}
+.tv-size strong{color:var(--red)!important}
+.tv__photo{background:#fff!important;border:1.5px solid var(--line-2)!important}
+.tv__flav{background:linear-gradient(to top,rgba(255,255,255,.96) 60%,rgba(255,255,255,0))!important;color:var(--ink)}
+.tv__orders{background:#FAF6EF!important}
+.tv__col--ready{background:linear-gradient(180deg,#FFF4D6,#FFE7AE)!important;border-top:0!important}
+.tv__col--ready .tv__nums span{background:var(--red)!important}
+.tv__col--ready .tv__nums span{background:var(--ink)!important;color:#fff!important}
+/* size cards everywhere: white premium, colour only as a thin top accent */
+.size-card,.pos-size,.size{background:#fff!important;color:var(--ink)!important}
+/* drinks side by side */
+.addon--drink{display:inline-flex!important;flex-direction:column;align-items:center!important;text-align:center;width:calc(50% - 6px);box-sizing:border-box;vertical-align:top;margin:0 0 12px;gap:8px}
+.addon--drink:nth-of-type(odd){margin-inline-end:12px}
+.addon--drink .addon__l{flex-direction:column;align-items:center!important;text-align:center}
+.duo .list-card:last-child{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;align-content:start}
+.duo .list-card:last-child>h3{grid-column:1/-1}
+.duo .list-card:last-child .row{flex-direction:column;align-items:center;text-align:center;gap:6px;border:1px solid #F3E3D3;border-radius:22px;padding:12px;background:#fff}
+.duo .list-card:last-child .row>span:first-child{flex-direction:column}
+/* pure white everywhere */
+html,body,#root,.app,.app__body,.section,#menu,.list-card,.story,.appband,.contact__card,.serve__card,.step,.builder,.page{background-color:#fff!important}
+section#menu{border-block:0!important}
+.tv__col,.tv-board,.tv__prep{background:#fff!important}
+.kad--app .kad__s{grid-template-columns:1.25fr 1fr}
+.kad--app .kad__txt h3{font-size:17px!important;line-height:1.15;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0 4px}
+.kad--app .kad__txt p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kad--app .kad__price{font-size:17px!important}
+.tv__col+.tv__col{background:#FFF6DF!important}
+.acc-btns.in-side{border-top-color:#EEE3D0!important}
+html body .acc-btns.in-side button{color:#2E211A!important;background:#FFF6EC!important}
+html body .acc-btns.in-side button:hover{background:#F3E3BD!important}
+.nav .logo{font-size:64px!important}
+.app__top .logo{font-size:46px!important}
+.st-bar .logo,.kl-top .logo{font-size:44px!important}
+.footer .logo{font-size:80px!important}
+
+.tv__photo img{object-fit:contain!important;mix-blend-mode:multiply}
+/* ===== product photos: always show the whole product, on white ===== */
+.hero__photo img,.serve__card img,.combo img,.opt img,.builder-hero img,.pos-pack img,.tv__photo img,.size img,.addon img,.list-card img,.promo img,.story__img img,.mi-pic img{object-fit:contain!important;background:#fff;mix-blend-mode:multiply}
+.combo img,.opt img{padding:6px}
+.builder-hero{height:260px!important;background:#fff!important;border:2px solid #F1E2D0!important}
+.builder-hero img{padding:10px 0}
+.builder-hero__tag{background:var(--red)!important;color:#fff!important;border:0!important}
+.tv__photo img{object-position:center!important;padding:8px!important}
+/* rewards: mascot never covers the points */
+.rewards{padding-inline-end:120px!important;min-height:150px}
+.rewards>div:first-child{right:6px!important;left:auto!important;bottom:-6px!important;opacity:1!important;width:100px}
+[dir=rtl] .rewards>div:first-child{right:auto!important;left:6px!important}
+.rewards>div:first-child img{width:96px!important;height:auto!important}
+/* stronger colours */
+.sec-title h3,.sec-title h2{color:var(--red)!important}
+.size-card.on,.opt.on,.opt--on,.size-card--on{box-shadow:0 0 0 3px var(--red)!important}
+.addon,.opt,.size-card,.combo,.list-card,.card{border-color:#F0DCC8!important}
+.app__tabs a.on,.tabbar a.active{background:var(--yellow)!important}
+.opt:has(img){background:#fff!important;color:var(--ink)!important}
+.opt[aria-pressed=true]{box-shadow:0 0 0 3px var(--red),0 14px 30px -18px rgba(73,53,42,.6)!important}
+.opt__check{background:var(--red)!important;border:0!important}
+/* ===== audit fixes ===== */
+.promo .kicker{color:var(--red)!important}
+.promo img{left:6px!important;right:auto!important;bottom:6px!important;width:44%!important;transform:none!important;top:auto!important}
+.promo__txt{max-width:56%!important;margin-inline-start:auto}
+[dir=ltr] .promo img{left:auto!important;right:6px!important}[dir=ltr] .promo__txt{margin-inline-start:0;margin-inline-end:auto}
+/* kitchen: light, clear columns */
+.kds__col{background:#FFF6EC!important;border:2px solid #F0DCC8;border-top:8px solid var(--yellow)!important;color:var(--ink)!important}
+.kds__col--prep{border-top-color:var(--orange)!important}.kds__col--ready{border-top-color:#49352A!important}
+.kds__col>*:first-child,.kds__col h2,.kds__col h3{color:var(--ink)!important}
+.kds-card{background:#fff!important;border:2px solid #F0DCC8!important}
+/* management contact pill */
+.kl-contact{background:var(--red)!important;color:#fff!important;border-color:var(--ink)!important}
+/* restaurant tiles */
+.tiles .tile{background:#fff!important;color:var(--ink)!important;border:2px solid #F0DCC8!important;box-shadow:0 18px 34px -26px rgba(46,33,26,.5)!important}
+.tiles .tile *{color:var(--ink)!important}
+.tiles .tile.t1{background:var(--red)!important}.tiles .tile.t1 *{color:#fff!important}
+.tiles .tile.t2{background:var(--yellow)!important}
+.tiles .tile:hover{transform:translateY(-3px)}
+/* phone headers never overflow */
+@media(max-width:600px){
+ .st-bar{flex-wrap:wrap!important;height:auto!important;row-gap:6px;padding:8px 10px!important}
+ .st-bar nav{order:3;width:100%;overflow-x:auto;white-space:nowrap}
+ .st-bar .st-who{display:none!important}
+ .st-bar__r{gap:6px!important;margin-inline-start:auto}
+ .kl-top .wrap{flex-wrap:wrap!important;row-gap:10px}
+ .kl-top .wrap>*{max-width:100%}
+ .kds{grid-template-columns:1fr!important}
+}
+/* play-mode back pill: small, top centre, never over content */
+#karto-back{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;left:8px!important;top:auto!important;width:40px;height:40px;padding:0!important;border-radius:50%!important;font-size:0!important;display:grid;place-items:center;box-shadow:2px 2px 0 #241A14!important;opacity:.9}
+#karto-back::before{content:"⌂";font-size:20px;line-height:1}
+.addon img{width:68px!important;height:68px!important;border:0!important;border-radius:16px!important;background:#fff;object-fit:contain!important}
+.addon--drink img{width:96px!important;height:96px!important}
+
+/* ================= KARTO WHITE identity =================
+   white · cream · chocolate (farm soil) · fried-potato gold (crinkle texture)
+   story: soil → potato → fryer → crunch → you            */
+:root{
+  --white:#FFFFFF;--cream:#FFFFFF;--cream-2:#E8DFC9;--cream-l:#F7F2E6;
+  --choco:#49352A;--choco-d:#2E211A;--choco-l:#6B5243;--soil:#3B2A20;
+  --gold:#E6AC45;--gold-l:#F6D58A;--gold-d:#B9772A;
+  --green:#49352A;--green-l:#6B5243;--green-d:#2E211A;--red:#49352A;--red-d:#2E211A;
+  --yellow:#E6AC45;--yellow-l:#F3E3BD;--orange:#D99A3A;--orange-d:#B9772A;
+  --ink:#2E211A;--ink-2:#7A6656;--line:#EDE5D3;--line-2:#E8DFC9;
+  --fry:radial-gradient(120% 90% at 30% 20%,#FBE3A0 0,#EDB957 45%,#D9952E 80%,#B9772A 100%);
+  --crinkle:repeating-linear-gradient(100deg,rgba(185,119,42,0) 0 9px,rgba(185,119,42,.28) 9px 11px,rgba(255,243,207,.35) 11px 13px,rgba(185,119,42,0) 13px 22px);
+  --soil-tex:radial-gradient(circle at 20% 30%,rgba(255,255,255,.05) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(0,0,0,.12) 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,rgba(255,255,255,.04) 0 1.5px,transparent 2.5px);
+}
+.logo__word,.kl-logo{background-image:url("karto-logo.svg")!important;width:3.1em!important;height:.9em!important}
+.kl-logo{width:170px!important;height:50px!important}
+/* gold = real fried potato: gradient + crinkle ridges */
+.btn--yellow,.tiles .tile.t2,.app__tabs a.on,.tabbar a.active,.marquee,.hero__stats,.kds__col{--g:1}
+.btn--yellow,.tiles .tile.t2,.app__tabs a.on,.tabbar a.active{background:var(--crinkle),var(--fry)!important;color:var(--choco-d)!important;border-color:var(--gold-d)!important}
+.btn--green{background:var(--choco)!important;color:#fff!important;border-color:var(--choco)!important}
+.btn--green:hover{background:var(--choco-d)!important}
+/* bars: white + thin crinkle-fry rule */
+.nav,.app__top,.st-bar,.kl-top{box-shadow:0 10px 26px -20px rgba(46,33,26,.45)!important}
+.nav::after,.app__top::after,.st-bar::after,.kl-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--crinkle),var(--fry);pointer-events:none}
+.nav__links{background:var(--cream-l)!important}
+.nav__links a:hover{background:var(--choco)!important}
+/* hero: cream field + golden potato glow */
+.hero::before{background:radial-gradient(closest-side,#F6D58A 0,rgba(246,213,138,.55) 45%,rgba(232,223,201,0) 100%)!important;opacity:.9}
+.hero__blob{background:var(--cream-2)!important}
+.hero h1,.hero__title{color:var(--choco)!important}
+.hero em,.hero i{background:var(--crinkle),var(--fry);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important}
+/* marquee & footer = farm soil */
+.marquee{background:var(--soil-tex),linear-gradient(180deg,#49352A,#3B2A20)!important;background-size:14px 14px,auto!important}
+.footer{background:var(--soil-tex),linear-gradient(180deg,#49352A 0,#2E211A 100%)!important;background-size:16px 16px,auto!important;color:#F7F2E6!important;position:relative}
+.footer::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--crinkle),var(--fry)}
+.footer *{color:#F7F2E6!important}
+.footer .logo__word{background-image:url("karto-logo-white.svg")!important}
+/* promo = cream with gold */
+.promo,.builder-hero{background:linear-gradient(135deg,#F7F2E6,#F3E3BD)!important}
+/* kitchen columns: gold → amber → chocolate (no green) */
+.kds__col{background:var(--cream-l)!important;border-color:var(--line-2)!important;border-top:8px solid var(--gold)!important}
+.kds__col--prep{border-top-color:var(--gold-d)!important}.kds__col--ready{border-top-color:var(--choco)!important}
+.tv__col--ready{background:linear-gradient(180deg,#F7F2E6,#F3E3BD)!important}
+.tv__col--ready .tv__nums span{background:var(--choco)!important}
+.st-login{background:radial-gradient(circle at 15% 10%,#F3E3BD 0,transparent 45%),radial-gradient(circle at 90% 90%,#E8DFC9 0,transparent 40%),#fff!important}
+.addon,.opt,.size-card,.combo,.list-card,.card,.tiles .tile,.kds-card{border-color:var(--line-2)!important}
+::selection{background:#F3E3BD;color:#2E211A}
