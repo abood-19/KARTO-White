@@ -1,12 +1,12 @@
 {
- "name": "KARTO",
- "short_name": "KARTO",
+ "name": "KARTOO",
+ "short_name": "KARTOO",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
  "background_color": "#FFFFFF",
- "theme_color": "#49352A",
+ "theme_color": "#FFFFFF",
  "icons": [
   {
    "src": "icon-192.png",

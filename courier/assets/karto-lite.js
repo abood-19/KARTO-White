@@ -1,5 +1,5 @@
-// Shared helper for the light KARTO pages (hub, courier, team, admin login).
-// Demo mode (no server): loads the in-browser KARTO server. Server mode: talks to KARTO_API (or same origin).
+// Shared helper for the light KARTOO pages (hub, courier, team, admin login).
+// Demo mode (no server): loads the in-browser KARTOO server. Server mode: talks to KARTO_API (or same origin).
 (function () {
   const K = (window.KARTO = window.KARTO || {});
   const base = (window.KARTO_API || '').replace(/\/$/, '');

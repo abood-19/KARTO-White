@@ -18,9 +18,9 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--green-d);color:v
 #err{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
 @media (max-width:640px){.ui{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:42%}}
 </style></head><body>
-<canvas id="c" aria-label="3D model of the KARTO shop"></canvas>
+<canvas id="c" aria-label="3D model of the KARTOO shop"></canvas>
 <div id="err" hidden>جاري تحميل المجسم…</div>
-<aside class="ui"><a href="./" style="float:left;color:#E6AC45;font-weight:800;font-size:13px">← النظام</a><span class="logo">KARTO</span><h1>محل خذ وامشي · 6 × 6 م</h1><p>اسحب للتدوير، عجلة الماوس للتقريب. اضغط على أي قطعة بالقائمة.</p>
+<aside class="ui"><a href="./" style="float:left;color:#E6AC45;font-weight:800;font-size:13px">← النظام</a><span class="logo">KARTOO</span><h1>محل خذ وامشي · 6 × 6 م</h1><p>اسحب للتدوير، عجلة الماوس للتقريب. اضغط على أي قطعة بالقائمة.</p>
 <div class="btns"><button data-v="iso" aria-pressed="true">منظور</button><button data-v="top">من فوق</button><button data-v="front">الواجهة</button><button data-v="kitchen">المطبخ ورا</button><button data-v="cut" aria-pressed="true">قص الجدار</button></div>
 <ol id="legend"></ol></aside>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -52,7 +52,7 @@ box(6, H, 0.12, M.cream, 0, 0, -3.06); box(0.12, H, 6, M.cream, -3.06, 0, 0); bo
 box(6, 0.12, 0.12, M.green, 0, H - 0.12, 3.06); box(0.12, H, 0.12, M.green, -3.06, 0, 3.06); box(0.12, H, 0.12, M.green, 3.06, 0, 3.06);
 const front = new THREE.Mesh(new THREE.PlaneGeometry(6, H - 0.12), M.glass); front.position.set(0, (H - 0.12) / 2, 3.06); S.add(front);
 // sign
-const signT = tex(1024, 220, (g, w, h) => { g.fillStyle = '#49352A'; g.fillRect(0, 0, w, h); g.font = 'italic 900 150px Rubik, Arial Black, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 16; g.strokeStyle = '#241A14'; g.strokeText('KARTO', w / 2 + 6, h / 2 + 8); g.fillStyle = '#241A14'; g.fillText('KARTO', w / 2 + 8, h / 2 + 12); g.fillStyle = '#E6AC45'; g.fillText('KARTO', w / 2, h / 2); });
+const signT = tex(1024, 220, (g, w, h) => { g.fillStyle = '#49352A'; g.fillRect(0, 0, w, h); g.font = 'italic 900 150px Rubik, Arial Black, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 16; g.strokeStyle = '#241A14'; g.strokeText('KARTOO', w / 2 + 6, h / 2 + 8); g.fillStyle = '#241A14'; g.fillText('KARTOO', w / 2 + 8, h / 2 + 12); g.fillStyle = '#E6AC45'; g.fillText('KARTOO', w / 2, h / 2); });
 const sign = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.72, 0.14), [M.green, M.green, M.green, M.green, new THREE.MeshStandardMaterial({ map: signT, emissive: '#ffffff', emissiveMap: signT, emissiveIntensity: 0.35 }), M.green]);
 sign.position.set(0, H + 0.42, 3.12); S.add(sign);
 
@@ -61,7 +61,7 @@ const label = (n, ar, x, y, z, focus) => { items.push({ n, ar, pos: new THREE.Ve
   const t = tex(128, 128, (g) => { g.fillStyle = '#E6AC45'; g.beginPath(); g.arc(64, 64, 54, 0, 7); g.fill(); g.lineWidth = 10; g.strokeStyle = '#241A14'; g.stroke(); g.fillStyle = '#241A14'; g.font = '900 60px Rubik, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, 64, 68); });
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false })); sp.scale.set(0.34, 0.34, 1); sp.position.set(x, y, z); sp.renderOrder = 10; S.add(sp); items[items.length - 1].sp = sp; };
 const stripes = (w, h) => tex(1024, 256, (g, W, Hh) => { for (let i = 0; i < 32; i++) { g.fillStyle = ['#49352A', '#6B5243'][i % 2]; g.fillRect(i * W / 32, 0, W / 32, Hh); } g.fillStyle = '#E6AC45'; g.fillRect(0, Hh - 26, W, 26); g.fillStyle = '#C98A2C'; g.fillRect(0, Hh - 40, W, 14);
-  g.font = 'italic 900 120px Rubik, Arial Black'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 14; g.strokeStyle = '#241A14'; g.strokeText('KARTO', W / 2, Hh / 2 - 10); g.fillStyle = '#E6AC45'; g.fillText('KARTO', W / 2, Hh / 2 - 10); });
+  g.font = 'italic 900 120px Rubik, Arial Black'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 14; g.strokeStyle = '#241A14'; g.strokeText('KARTOO', W / 2, Hh / 2 - 10); g.fillStyle = '#E6AC45'; g.fillText('KARTOO', W / 2, Hh / 2 - 10); });
 // ===== PARTITION (z=0): hides the frying kitchen. Pass window x 0.9..2.1, staff door x -3..-2.2
 const PW = mat('#49352A', { t: 0.22 }); PW.depthWrite = false;
 box(3.1, H, 0.14, PW, -0.65, 0, 0);            // x -2.2 .. 0.9
@@ -106,7 +106,7 @@ box(1.0, 0.04, 0.35, M.steel, 2.45, 1.4, CZ); box(1.0, 0.06, 0.2, mat('#FF8A3D',
 // TV menu board facing customers, hung on partition
 const tvT = tex(1024, 576, (g, w, h) => { g.fillStyle = '#49352A'; g.fillRect(0, 0, w * 0.62, h); g.fillStyle = '#17120E'; g.fillRect(w * 0.62, 0, w, h);
   [['#E6AC45', 'S', '18 000'], ['#C98A2C', 'M', '25 000'], ['#5A4234', 'L', '32 000']].forEach(([c, t, p], i) => { g.fillStyle = c; g.fillRect(40 + i * 200, 150, 170, 260); g.fillStyle = '#241A14'; g.font = '900 90px Rubik, Arial'; g.fillText(t, 95 + i * 200, 270); g.font = '800 34px Rubik, Arial'; g.fillText(p, 60 + i * 200, 370); });
-  g.font = 'italic 900 90px Rubik, Arial Black'; g.fillStyle = '#E6AC45'; g.fillText('KARTO', 40, 105);
+  g.font = 'italic 900 90px Rubik, Arial Black'; g.fillStyle = '#E6AC45'; g.fillText('KARTOO', 40, 105);
   g.fillStyle = '#C98A2C'; g.fillRect(w * 0.62, 0, w, 70); g.fillStyle = '#fff'; g.font = '900 34px Rubik, Arial'; g.fillText('PREPARING', w * 0.64, 48);
   g.fillStyle = '#E6AC45'; g.fillRect(w * 0.62, 300, w, 70); g.fillStyle = '#241A14'; g.fillText('READY', w * 0.64, 348);
   g.font = '900 64px Rubik, Arial'; g.fillStyle = '#F7F2E6'; g.fillText('128  129', w * 0.64, 170); g.fillRect(w * 0.64, 400, 150, 100); g.fillStyle = '#241A14'; g.fillText('127', w * 0.66, 474); });

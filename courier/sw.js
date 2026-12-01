@@ -1,4 +1,4 @@
-// KARTO service worker: app shell offline, API always live
+// KARTOO service worker: app shell offline, API always live
 const C='karto-courier-v2';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

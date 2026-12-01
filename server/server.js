@@ -1,4 +1,4 @@
-// KARTO server: one Node process = the shared brain for every app
+// KARTOO server: one Node process = the shared brain for every app
 // (site, customer app, POS, kitchen, TV, courier, team, admin). No npm install. Node 20+.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -12,7 +12,7 @@ const PORT = +process.env.PORT || 4000;
 const DATA_DIR = process.env.KARTO_DATA || path.join(ROOT, 'data');
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const DB = path.join(DATA_DIR, 'karto-db.json');
-const KEY = 'karto-demo-db-v4';
+let KEY = 'karto-demo-db-v5'; // the demo engine's storage key (found again after it starts)
 
 // ---- storage: same business rules as the demo, saved to one file ----
 let store = {};
@@ -33,6 +33,9 @@ installDemoServer();
 const api = globalThis.fetch; globalThis.fetch = nativeFetch;
 const db = () => { try { return JSON.parse(store[KEY] || 'null'); } catch { return null; } };
 await api('/api/menu'); // creates the database on first start
+KEY = Object.keys(store).filter((k) => k.startsWith('karto-demo-db')).sort().pop() || KEY;
+// KARTOO White menu (new product photos, names in 4 languages) replaces any older menu once
+{ const d = db(); if (d && d.menuRev !== 'kartoo-white-1') { const { D } = await import('../assets/data-CYUQQaOb.js'); d.menu = JSON.parse(JSON.stringify(D)); d.menuRev = 'kartoo-white-1'; store[KEY] = JSON.stringify(d); save(); } }
 // first start: replace the sample PINs with private random ones (owner sees and changes them in Xodimlar)
 { const d = db(); if (d && !d.pinsReady) { const used = new Set(); for (const st of d.staff) { if (st.role === 'owner') { st.pin = crypto.randomBytes(8).toString('hex'); continue; } let p; do { p = String(crypto.randomInt(1000, 10000)); } while (used.has(p)); used.add(p); st.pin = p; }
   d.pinsReady = true; store[KEY] = JSON.stringify(d); save();
@@ -43,17 +46,57 @@ const secret = (file, make) => { const f = path.join(DATA_DIR, file); try { retu
 const ADMIN_PATH = (process.env.ADMIN_PATH || secret('admin-path.txt', () => 'office-' + crypto.randomBytes(5).toString('hex'))).replace(/^\/|\/$/g, '');
 const SETUP_KEY = secret('setup-key.txt', () => crypto.randomBytes(4).toString('hex').toUpperCase());
 
-// ---- reset codes: Telegram bot and/or e-mail (Resend) ----
+// ---- messages to the owner: Gmail (free, app password), Resend, and/or Telegram ----
+import tls from 'node:tls';
+const PUBLIC_URL = (process.env.PUBLIC_URL || '').replace(/\/$/, '');
+const OWNER_EMAIL = process.env.OWNER_EMAIL || process.env.GMAIL_USER || '';
+// minimal SMTP over TLS (smtp.gmail.com:465) — no npm packages
+function gmail(to, subject, text) {
+  const user = process.env.GMAIL_USER, pass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
+  if (!user || !pass || !to) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    const sock = tls.connect(465, 'smtp.gmail.com', { servername: 'smtp.gmail.com' });
+    const b64 = (x) => Buffer.from(x).toString('base64');
+    const body = [`From: KARTOO <${user}>`, `To: <${to}>`, `Subject: =?UTF-8?B?${b64(subject)}?=`, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64(text).replace(/.{76}/g, '$&\r\n')].join('\r\n');
+    const steps = [null, 'EHLO kartoo', 'AUTH LOGIN', b64(user), b64(pass), `MAIL FROM:<${user}>`, `RCPT TO:<${to}>`, 'DATA', body + '\r\n.', 'QUIT'];
+    let i = 0, buf = '', ok = false;
+    const done = (v) => { try { sock.end(); } catch {} resolve(v); };
+    sock.setTimeout(20000, () => done(false));
+    sock.on('error', () => done(false));
+    sock.on('data', (d) => {
+      buf += d; const lines = buf.split('\r\n'); const last = lines[lines.length - 2];
+      if (!last || /^\d{3}-/.test(last)) return; buf = '';
+      const code = +last.slice(0, 3); if (code >= 400) { console.log('  Gmail error:', last); return done(false); }
+      if (i === 8) ok = true;
+      i++; if (i < steps.length) sock.write(steps[i] + '\r\n'); else done(ok);
+    });
+  });
+}
+async function mail(to, subject, text) {
+  if (!to) return false;
+  if (await gmail(to, subject, text)) return true;
+  if (process.env.RESEND_API_KEY) {
+    try { const r = await nativeFetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ from: process.env.MAIL_FROM || 'KARTOO <onboarding@resend.dev>', to: [to], subject, text }) }); return r.ok; } catch {}
+  }
+  return false;
+}
+async function tgSend(chat, text) {
+  if (!process.env.TELEGRAM_BOT_TOKEN || !chat) return false;
+  try { const r = await nativeFetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: chat, text }) }); return r.ok; } catch { return false; }
+}
+const ownerChat = () => { const d = db() || {}; return (d.admin && d.admin.telegram) || d.ownerTelegram || process.env.TELEGRAM_OWNER_CHAT || ''; };
 async function deliver(code, to) {
-  const via = [], text = `KARTO Admin: password reset code ${code} (valid 15 min). If this wasn't you, ignore it.`;
-  if (process.env.TELEGRAM_BOT_TOKEN && to.telegram) {
-    try { const r = await nativeFetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ chat_id: to.telegram, text }) }); if (r.ok) via.push('Telegram'); } catch {}
-  }
-  if (process.env.RESEND_API_KEY && to.email) {
-    try { const r = await nativeFetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ from: process.env.MAIL_FROM || 'KARTO <onboarding@resend.dev>', to: [to.email], subject: 'KARTO — reset code', text }) }); if (r.ok) via.push('E-mail'); } catch {}
-  }
-  if (!via.length) console.log(`[KARTO] Admin reset code: ${code} (set TELEGRAM_BOT_TOKEN or RESEND_API_KEY to send it automatically)`);
+  const via = [], text = `KARTOO: password reset code ${code} (valid 15 min). If this wasn't you, ignore it.`;
+  if (await tgSend(to.telegram || ownerChat(), text)) via.push('Telegram');
+  if (await mail(to.email || OWNER_EMAIL, 'KARTOO — reset code', text)) via.push('E-mail');
+  if (!via.length) console.log(`[KARTOO] Admin reset code: ${code} (set GMAIL_USER + GMAIL_APP_PASSWORD or TELEGRAM_BOT_TOKEN to send it automatically)`);
   return via;
+}
+// everything the owner needs to log in, in one message
+function accessText() {
+  const d = db() || {}, base = PUBLIC_URL || '(your site address)';
+  const pins = (d.staff || []).filter((x) => x.role !== 'owner').map((x) => `  ${x.role}: ${x.pin}`).join('\n');
+  return `KARTOO — access\n\nOwner panel (keep private):\n${base}/${ADMIN_PATH}/\n\n` + (d.admin ? '' : `First-time setup key: ${SETUP_KEY}\n\n`) + `Restaurant screens: ${base}/restaurant/  (PIN)\nCourier: ${base}/courier/  (PIN)\nStaff PINs:\n${pins}\n\nWebsite: ${base}/\nCustomer app: ${base}/app/`;
 }
 
 // ---- small per-IP limiter for login endpoints ----
@@ -78,8 +121,8 @@ async function tgLoop() {
         const m = /^\/start\s+([a-f0-9]{12})$/.exec(msg.text.trim()); const exp = m && TG.pending.get(m[1]);
         if (exp && exp > Date.now()) {
           TG.pending.delete(m[1]); const d = db(); if (d && d.admin) { d.admin.telegram = String(msg.chat.id); store[KEY] = JSON.stringify(d); save(); }
-          await tgCall('sendMessage', { chat_id: msg.chat.id, text: '✅ KARTO: Telegram ulandi. Parolni tiklash kodlari shu yerga keladi.' });
-        } else if (msg.text.startsWith('/start')) await tgCall('sendMessage', { chat_id: msg.chat.id, text: 'KARTO 🍟' });
+          await tgCall('sendMessage', { chat_id: msg.chat.id, text: '✅ KARTOO: Telegram ulandi. Parolni tiklash kodlari shu yerga keladi.' });
+        } else if (msg.text.startsWith('/start')) await tgCall('sendMessage', { chat_id: msg.chat.id, text: 'KARTOO 🍟' });
       }
     } catch { await new Promise((r) => setTimeout(r, 5000)); }
   }
@@ -164,7 +207,8 @@ http.createServer(async (req, res) => {
   }
 }).listen(PORT, () => {
   const d = db() || {};
-  console.log(`\n  KARTO is running\n  Website:  http://localhost:${PORT}/site/\n  Restaurant: http://localhost:${PORT}/restaurant/\n  Owner + full system: http://localhost:${PORT}/${ADMIN_PATH}/  (keep this link private)`);
+  console.log(`\n  KARTOO is running\n  Website:  http://localhost:${PORT}/site/\n  Restaurant: http://localhost:${PORT}/restaurant/\n  Owner + full system: http://localhost:${PORT}/${ADMIN_PATH}/  (keep this link private)`);
   if (!d.admin) console.log(`  First admin setup key: ${SETUP_KEY}\n  First staff PINs: data/first-pins.txt (change them in Owner → Xodimlar)\n`);
 });
 tgLoop();
+{ const d = db(); if (d && !d.accessSent && OWNER_EMAIL && process.env.GMAIL_USER) mail(OWNER_EMAIL, 'KARTOO — your access links', accessText()).then((ok) => { if (ok) { const x = db(); x.accessSent = true; store[KEY] = JSON.stringify(x); save(); console.log('  Access links sent to ' + OWNER_EMAIL); } }); }

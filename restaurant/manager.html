@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KARTO · مدير الفرع</title>
+<title>KARTOO · مدير الفرع</title>
 <link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#F4B63F"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="./assets/index-BwPlixjC.css"><link rel="stylesheet" href="./assets/karto-lite.css"><link rel="stylesheet" href="./assets/karto-brand.css">
 <style>
@@ -18,13 +18,13 @@
 </style>
 </head><body>
 <section id="login" class="kl-center"><div class="kl-box">
-  <span class="kl-logo" style="font-size:34px">KARTO</span><h2 style="font-family:var(--display);margin:10px 0 4px">مدير الفرع</h2>
+  <span class="kl-logo" style="font-size:34px">KARTOO</span><h2 style="font-family:var(--display);margin:10px 0 4px">مدير الفرع</h2>
   <p style="margin:0 0 14px;font-weight:700;color:var(--ink-2)">ادخل الـ PIN تبعك</p><div data-langbar style="margin-bottom:12px"></div>
   <div class="kl-dots" id="dots"></div><div class="kl-err" id="lerr"></div><div class="kl-pin" id="pad"></div>
 </div></section>
 <section id="main" hidden>
 <header class="kl-top" style="padding:16px 0"><div class="wrap" style="flex-direction:row;align-items:center">
-  <div><span class="kl-logo" style="font-size:28px">KARTO</span> <b style="margin-inline-start:10px"><span>مدير الفرع</span> · <span id="who"></span></b></div>
+  <div><span class="kl-logo" style="font-size:28px">KARTOO</span> <b style="margin-inline-start:10px"><span>مدير الفرع</span> · <span id="who"></span></b></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div data-langbar="dark"></div><a class="btn btn--yellow btn--sm" id="call" href="#">📞 اتصل بالإدارة</a><button class="btn btn--sm btn--ghost" style="color:var(--cream);border-color:var(--cream)" id="out" type="button">خروج</button></div></div></header>
 <div class="kl-check"></div>
 <main class="kl-main" style="padding-top:20px"><div class="wrap">
@@ -53,13 +53,13 @@ const $ = (i) => document.getElementById(i), TK = 'karto-manager-token';
 const KG = ['100g', '200g', '1kg', '2kg', '10kg'], KGV = { '100g': 0.1, '200g': 0.2, '1kg': 1, '2kg': 2, '10kg': 10 };
 const PC = ['1', '10', '50', '100'];
 const CAT = [
-  ['potato', 'بطاطا مجمدة', 'kg', './img/cone.webp'], ['oil', 'زيت قلي', 'L', null, '🛢️'],
+  ['potato', 'بطاطا مجمدة', 'kg', './img/bowl.webp'], ['oil', 'زيت قلي', 'L', null, '🛢️'],
   ['s-classic', 'بهار: كلاسيك', 'kg', './img/jar-classic.webp'], ['s-cheddar', 'بهار: جبنة', 'kg', './img/jar-cheddar.webp'], ['s-chili', 'بهار: حار', 'kg', './img/jar-chili.webp'], ['s-bbq', 'بهار: باربكيو', 'kg', './img/jar-bbq.webp'],
-  ['s-garlic', 'بهار: ثوم', 'kg', './img/jar-parmesan.webp'], ['s-herbs', 'بهار: أعشاب', 'kg', './img/jar-herbs.webp'], ['s-sour', 'بهار: قشطة', 'kg', './img/jar-sour.webp'],
-  ['sauce-ketchup', 'صوص كاتشب', 'kg', './img/sauce-ketchup.webp'], ['sauce-cheese', 'صوص جبنة', 'kg', './img/sauce-cheese.webp'], ['sauce-garlic', 'صوص ثوم', 'kg', './img/sauce-garlic.webp'], ['sauce-bbq', 'صوص باربكيو', 'kg', './img/sauce-bbq.webp'],
-  ['cups', 'كاسات صوص فاضية 30 مل', 'pcs', './img/sauce-garlic.webp'], ['shakers', 'علب بهار فاضية', 'pcs', './img/jar-classic.webp'],
-  ['water', 'مي 0.5L', 'pcs', './img/water.webp'], ['j-mango', 'مواد عصير مانجو', 'kg', './img/juice-mango.webp'], ['j-berry', 'مواد عصير توت', 'kg', './img/juice-berry.webp'], ['j-lemon', 'مواد عصير ليمون', 'kg', './img/juice-lemon.webp'], ['j-orange', 'مواد عصير برتقال', 'kg', './img/juice-orange.webp'], ['bottles', 'قناني عصير فاضية', 'pcs', './img/juice-orange.webp'],
-  ['pack', 'علب KARTO الصغيرة', 'pcs', './img/cone-sm.webp'], ['bowl', 'صحون KARTO', 'pcs', './img/bowl-sm.webp'], ['box', 'بوكسات KARTO الكبيرة', 'pcs', './img/tray-sm.webp'],
+  ['s-garlic', 'بهار: ثوم', 'kg', './img/jar-garlic.webp'], ['s-herbs', 'بهار: أعشاب', 'kg', './img/jar-herbs.webp'], ['s-sour', 'بهار: قشطة', 'kg', './img/jar-sour.webp'],
+  ['sauce-ketchup', 'صوص كاتشب', 'kg', './img/sauce-ketchup.webp'], ['sauce-cheese', 'صوص جبنة', 'kg', './img/sauce-cheese.webp'], ['sauce-garlic', 'صوص ثوم', 'kg', './img/sauce-mayo.webp'], ['sauce-bbq', 'صوص باربكيو', 'kg', './img/sauce-bbq.webp'],
+  ['cups', 'كاسات صوص فاضية 30 مل', 'pcs', './img/sauce-mayo.webp'], ['shakers', 'علب بهار فاضية', 'pcs', './img/jar-classic.webp'],
+  ['water', 'مي 0.5L', 'pcs', './img/drinks.webp'], ['j-mango', 'مواد عصير مانجو', 'kg', './img/juice-mango.webp'], ['j-berry', 'مواد عصير توت', 'kg', './img/juice-berry.webp'], ['j-lemon', 'مواد عصير ليمون', 'kg', './img/juice-lemon.webp'], ['j-orange', 'مواد عصير برتقال', 'kg', './img/juice-mango.webp'], ['bottles', 'قناني عصير فاضية', 'pcs', './img/juice-mango.webp'],
+  ['pack', 'علب KARTOO الصغيرة', 'pcs', './img/pack.webp'], ['bowl', 'صحون KARTOO', 'pcs', './img/bowl.webp'], ['box', 'بوكسات KARTOO الكبيرة', 'pcs', './img/box.webp'],
   ['napkin', 'محارم وشوك', 'pcs', null, '🧻'], ['bags', 'أكياس تسليم', 'pcs', null, '🛍️'], ['receipt', 'ورق فواتير 80mm', 'pcs', null, '🧾'], ['clean', 'مواد تنظيف', 'pcs', null, '🧽'], ['gloves', 'كفوف', 'pcs', null, '🧤'],
 ];
 const state = Object.fromEntries(CAT.map((c) => [c[0], { qty: 0, step: c[2] === 'kg' ? '1kg' : c[2] === 'L' ? '1' : '10' }]));

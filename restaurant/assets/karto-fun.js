@@ -1,4 +1,4 @@
-// KARTO: animated ad slots (site + app) and the KARTO Snake waiting game
+// KARTOO: animated ad slots (site + app) and the KARTOO Snake waiting game
 (function () {
   const K = window.KARTO; if (!K) return;
   const T = (s) => (K.t ? K.t(s) : s);
@@ -57,12 +57,12 @@ body.kf-bottle .addon--f-can,body.kf-bottle .addon--f-pouch,body.kf-can .addon--
 .kcat a:nth-child(2) span{background:#49352A;color:#fff}`;
   document.head.appendChild(css);
 
-  // ---------- KARTO Snake (smooth, 60fps interpolated) ----------
+  // ---------- KARTOO Snake (smooth, 60fps interpolated) ----------
   K.snake = () => {
     if (document.querySelector('.ksn')) return;
     const o = document.createElement('div'); o.className = 'ksn';
     let best = 0; try { best = +localStorage.getItem('karto-snake-best') || 0; } catch {}
-    o.innerHTML = `<div class="ksn__top"><img src="./assets/karto-logo.svg" alt="KARTO"><b>Snake</b><span class="ksn__sc">🍟 <span data-s>0</span> · 🏆 <span data-b>${best}</span></span><button class="ksn__x" type="button" aria-label="×">✕</button></div>
+    o.innerHTML = `<div class="ksn__top"><img src="./assets/kartoo-logo.png" alt="KARTOO"><b>Snake</b><span class="ksn__sc">🍟 <span data-s>0</span> · 🏆 <span data-b>${best}</span></span><button class="ksn__x" type="button" aria-label="×">✕</button></div>
       <div class="ksn__msg" data-m>${T('اسحب أو استعمل الأسهم — كُل البطاطا والصوص 🍟')}</div><div class="ksn__board"><canvas></canvas><div class="ksn__start" data-st><img src="./assets/karto-face.png" alt=""><b>${T('اضغط للبدء')}</b></div></div>
       <div class="ksn__pad"><button class="e"></button><button data-d="0,-1">▲</button><button class="e"></button><button data-d="-1,0">◀</button><button data-d="0,1">▼</button><button data-d="1,0">▶</button></div>`;
     document.body.appendChild(o); document.documentElement.style.overflow = 'hidden';
@@ -156,15 +156,15 @@ body.kf-bottle .addon--f-can,body.kf-bottle .addon--f-pouch,body.kf-can .addon--
 
   // ---------- animated ad slot ----------
   const BASE = [
-    { img: './img/family.webp', tag: 'KARTO', title: 'ثلاث علب. ثلاث أحجام. نكهة وحدة ما بتنتسى.', text: 'صغير · وسط · كبير', price: 18000, pre: 'من' },
+    { img: './img/family.webp', tag: 'KARTOO', title: 'ثلاث علب. ثلاث أحجام. نكهة وحدة ما بتنتسى.', text: 'صغير · وسط · كبير', price: 18000, pre: 'من' },
     { img: './img/drinks.webp', tag: 'جديد', title: '4 عصائر طازجة', text: 'مانجو · توت · ليمون · برتقال', price: 17000 },
     { img: './img/sauces.webp', tag: 'هدية', title: 'صوص مجاني مع كل وجبة', text: 'وكل صوص إضافي 4,000' },
-    { img: './img/jars.webp', tag: '7 نكهات', title: 'بهارات KARTO', text: 'صغير 1 · وسط 2 · كبير 3 مجاناً' },
-    { img: './assets/karto-face.png', tag: 'العب', title: 'ناطر طلبك؟ العب KARTO Snake', text: 'اجمع البطاطا والصوص واكسر رقمك', game: true },
+    { img: './img/jars.webp', tag: '7 نكهات', title: 'بهارات KARTOO', text: 'صغير 1 · وسط 2 · كبير 3 مجاناً' },
+    { img: './assets/karto-face.png', tag: 'العب', title: 'ناطر طلبك؟ العب KARTOO Snake', text: 'اجمع البطاطا والصوص واكسر رقمك', game: true },
   ];
   const CATS = [
-    { img: './img/family.webp', bg: '#FFF1E2', t: 'البطاطا', p: 'بطاطا KARTO بثلاث أحجام.' },
-    { img: './img/drinks.webp', bg: '#F7F2E6', t: 'عصائر ومي', p: '4 عصائر منعشة ومي KARTO.' },
+    { img: './img/family.webp', bg: '#FFF1E2', t: 'البطاطا', p: 'بطاطا KARTOO بثلاث أحجام.' },
+    { img: './img/drinks.webp', bg: '#F7F2E6', t: 'عصائر ومي', p: '4 عصائر منعشة ومي KARTOO.' },
     { img: './img/sauces.webp', bg: '#FFF6D6', t: 'الصوصات', p: 'الصوص المثالي لبطاطتك.' },
     { img: './img/jars.webp', bg: '#F3EEFF', t: 'البهارات', p: '7 نكهات على ذوقك.' },
   ];
@@ -186,7 +186,7 @@ body.kf-bottle .addon--f-can,body.kf-bottle .addon--f-pouch,body.kf-can .addon--
       let t = setInterval(() => show(i + 1), 4800);
       D.forEach((d, n) => d.addEventListener('click', () => { show(n); clearInterval(t); t = setInterval(() => show(i + 1), 4800); }));
     };
-    const tick = () => { mount(); if (app) { const tr = document.querySelector('.card.track'); if (tr && !document.querySelector('.kgame-btn')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'kgame-btn'; b.innerHTML = `<b>🎮</b><span>${K.esc(T('طلبك عم يتحضّر… العب KARTO Snake لحد ما يجهز!'))}</span>`; b.onclick = K.snake; tr.parentNode.insertBefore(b, tr.nextSibling); } } };
+    const tick = () => { mount(); if (app) { const tr = document.querySelector('.card.track'); if (tr && !document.querySelector('.kgame-btn')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'kgame-btn'; b.innerHTML = `<b>🎮</b><span>${K.esc(T('طلبك عم يتحضّر… العب KARTOO Snake لحد ما يجهز!'))}</span>`; b.onclick = K.snake; tr.parentNode.insertBefore(b, tr.nextSibling); } } };
     new MutationObserver(tick).observe(document.body, { childList: true, subtree: true }); tick();
   };
 })();

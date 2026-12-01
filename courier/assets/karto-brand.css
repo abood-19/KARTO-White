@@ -26,7 +26,7 @@ h1,h2,h3,h4,.kicker,.btn,.price{font-family:var(--display)}
 .ad-side *{color:inherit}
 /* --- official logo --- */
 .logo>svg,.logo>img{display:none!important}
-.logo__word,.kl-logo{font-size:0!important;-webkit-text-stroke:0!important;text-shadow:none!important;color:transparent!important;display:inline-block!important;width:1.5em;height:1em;background:url("karto-logo.png") no-repeat center/contain}
+.logo__word,.kl-logo{font-size:0!important;-webkit-text-stroke:0!important;text-shadow:none!important;color:transparent!important;display:inline-block!important;width:1.5em;height:1em;background:url("kartoo-logo.png") no-repeat center/contain}
 .logo{font-size:58px}
 .logo__word{font-size:inherit!important;width:1.5em;height:1em}
 .kl-logo{width:96px;height:64px}
@@ -173,8 +173,8 @@ html body .acc-btns.in-side button:hover{background:#F3E3BD!important}
   --crinkle:repeating-linear-gradient(100deg,rgba(185,119,42,0) 0 9px,rgba(185,119,42,.28) 9px 11px,rgba(255,243,207,.35) 11px 13px,rgba(185,119,42,0) 13px 22px);
   --soil-tex:radial-gradient(circle at 20% 30%,rgba(255,255,255,.05) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(0,0,0,.12) 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,rgba(255,255,255,.04) 0 1.5px,transparent 2.5px);
 }
-.logo__word,.kl-logo{background-image:url("karto-logo.svg")!important;width:3.1em!important;height:.9em!important}
-.kl-logo{width:170px!important;height:50px!important}
+.logo__word,.kl-logo{background-image:url("kartoo-logo.png")!important;width:1.18em!important;height:1em!important}
+.kl-logo{width:76px!important;height:64px!important}
 /* gold = real fried potato: gradient + crinkle ridges */
 .btn--yellow,.tiles .tile.t2,.app__tabs a.on,.tabbar a.active,.marquee,.hero__stats,.kds__col{--g:1}
 .btn--yellow,.tiles .tile.t2,.app__tabs a.on,.tabbar a.active{background:var(--crinkle),var(--fry)!important;color:var(--choco-d)!important;border-color:var(--gold-d)!important}
@@ -195,7 +195,7 @@ html body .acc-btns.in-side button:hover{background:#F3E3BD!important}
 .footer{background:var(--soil-tex),linear-gradient(180deg,#49352A 0,#2E211A 100%)!important;background-size:16px 16px,auto!important;color:#F7F2E6!important;position:relative}
 .footer::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--crinkle),var(--fry)}
 .footer *{color:#F7F2E6!important}
-.footer .logo__word{background-image:url("karto-logo-white.svg")!important}
+.footer .logo__word{background-color:#fff!important;border-radius:16px;padding:4px}
 /* promo = cream with gold */
 .promo,.builder-hero{background:linear-gradient(135deg,#F7F2E6,#F3E3BD)!important}
 /* kitchen columns: gold → amber → chocolate (no green) */
@@ -206,3 +206,4 @@ html body .acc-btns.in-side button:hover{background:#F3E3BD!important}
 .st-login{background:radial-gradient(circle at 15% 10%,#F3E3BD 0,transparent 45%),radial-gradient(circle at 90% 90%,#E8DFC9 0,transparent 40%),#fff!important}
 .addon,.opt,.size-card,.combo,.list-card,.card,.tiles .tile,.kds-card{border-color:var(--line-2)!important}
 ::selection{background:#F3E3BD;color:#2E211A}
+img[src*="karto-face"]{display:none!important}

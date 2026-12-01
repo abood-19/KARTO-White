@@ -2,7 +2,7 @@
   "name": "karto-app",
   "version": "1.0.0",
   "private": true,
-  "description": "KARTO customer app for the App Store and Google Play (Capacitor wrapper of /app)",
+  "description": "KARTOO customer app for the App Store and Google Play (Capacitor wrapper of /app)",
   "scripts": {
     "sync": "npx cap sync",
     "android": "npx cap add android && npx cap sync android && npx cap open android",

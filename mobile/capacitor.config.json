@@ -1,6 +1,6 @@
 {
   "appId": "uz.karto.app",
-  "appName": "KARTO",
+  "appName": "KARTOO",
   "webDir": "www",
   "backgroundColor": "#FFFFFF",
   "android": { "allowMixedContent": false },

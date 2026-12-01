@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KARTO · صاحب الشركة</title>
+<title>KARTOO · صاحب الشركة</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#F4B63F"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><style>a[href="/staff/kds"],a[href="/staff/pos"],a[href="/staff/tv"],a[href="/admin"],.st-bar a[href="/"],.ad-ext{display:none!important}</style>
 <link rel="stylesheet" href="./assets/index-BwPlixjC.css"><link rel="stylesheet" href="./assets/karto-lite.css"><link rel="stylesheet" href="./assets/karto-brand.css">
@@ -13,7 +13,7 @@
 .modal{position:fixed;inset:0;z-index:400;background:rgba(46,33,26,.7);display:grid;place-items:center;padding:16px}.modal .kl-box{width:min(560px,100%);max-height:90vh;overflow:auto}</style>
 </head><body>
 <section id="gate" class="kl-center" hidden><div class="kl-box">
-  <span class="kl-logo" style="font-size:34px">KARTO</span>
+  <span class="kl-logo" style="font-size:34px">KARTOO</span>
   <div data-langbar style="margin:10px 0"></div><h2 id="gTitle" style="font-family:var(--display);margin:10px 0 4px"></h2>
   <p id="gLead" style="margin:0 0 16px;font-weight:700;color:var(--ink-2)"></p>
   <form id="fLogin" class="kl-form" hidden>
@@ -72,7 +72,7 @@ let loaded = false;
 async function boot() {
   try { await KARTO.api('/admin/account'); } catch (e) {
     localStorage.removeItem(TK); localStorage.removeItem('karto-staff');
-    if (window.KARTO_PLAY && !boot.tried) { boot.tried = true; const cred = { username: 'demo', password: 'karto2026', name: 'KARTO Demo' };
+    if (window.KARTO_PLAY && !boot.tried) { boot.tried = true; const cred = { username: 'demo', password: 'karto2026', name: 'KARTOO Demo' };
       try { return enter(await KARTO.api('/auth/admin-login', { method: 'POST', body: cred })); } catch {}
       try { return enter(await KARTO.api('/auth/admin-setup', { method: 'POST', body: cred })); } catch {} }
     try { const s = await KARTO.api('/auth/admin-status'); view(s.setup ? 'login' : 'setup'); } catch (er) { view('login'); $('gErr').textContent = er.message; }
