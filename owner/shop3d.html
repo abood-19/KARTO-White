@@ -1,138 +1,184 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><script>/* opened by double-click (file://): browsers block the app there — show the right way to open it instead of a white page */if(location.protocol==='file:'){(function(){var p=location.pathname.replace(/\\/g,'/').split('/'),f=p.pop()||'index.html',d=p.pop()||'',u='https://abood-19.github.io/KARTO-White/'+(/^(site|app|owner|restaurant|courier)$/.test(d)?d+'/':'')+(f==='index.html'?'':f);document.addEventListener('DOMContentLoaded',function(){document.body.innerHTML='<div style="min-height:100vh;display:grid;place-items:center;background:#fff;font:600 17px/1.6 system-ui,Tahoma,sans-serif;color:#3A2417;padding:24px"><div style="max-width:560px;text-align:center"><h2 style="margin:0 0 12px">KARTOO</h2><p dir="rtl">هذا الملف ما بيشتغل إذا انفتح من الكمبيوتر مباشرة. افتحه من الرابط:</p><p>Fayl kompyuterdan to‘g‘ridan-to‘g‘ri ochilmaydi. Havola orqali oching · Откройте по ссылке · Open it from the link:</p><p><a href="'+u+'" style="display:inline-block;background:#F4BE2E;color:#2E211A;padding:14px 22px;border-radius:999px;font-weight:800;text-decoration:none;word-break:break-all">'+u+'</a></p><p style="font-size:14px;color:#7B6656" dir="rtl">أو شغّل start-karto.bat (السيرفر) وافتح http://localhost:4000</p></div></div>'})})()}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>مجسم محل كارتو</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,600;0,800;0,900;1,900&display=swap">
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KARTOO · مجسم المحل 3D</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="./assets/kw-fonts.css">
 <style>
-/* Full-viewport 3D scene with a legend rail */
-:root{--green:#49352A;--green-d:#2E211A;--yellow:#F4BE2E;--cream:#F7F2E6;--ink:#241A14;color-scheme:dark}
-html,body{height:100%;margin:0;overflow:hidden;background:var(--green-d);color:var(--cream);font-family:'Rubik',system-ui,sans-serif}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block}
-.ui{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));width:min(330px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:rgba(46,33,26,.92);border:2px solid var(--yellow);border-radius:18px;padding:14px 16px}
-.logo{font-weight:900;font-style:italic;color:var(--yellow);-webkit-text-stroke:.06em var(--ink);paint-order:stroke fill;text-shadow:.05em .07em 0 var(--ink);font-size:36px;direction:ltr;display:inline-block}
-.ui h1{font-size:18px;margin:4px 0}.ui p{font-size:13px;opacity:.85;margin:4px 0 10px}
-.ui ol{margin:0;padding-inline-start:22px;font-size:13.5px;line-height:1.55}.ui li{cursor:pointer}.ui li:hover,.ui li.on{color:var(--yellow)}
-.ui .btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.ui button{font:inherit;font-weight:800;font-size:13px;border:2px solid var(--yellow);background:transparent;color:var(--cream);border-radius:999px;padding:4px 12px;cursor:pointer}
-.ui button[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
-[hidden]{display:none!important}
-#err{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
-@media (max-width:640px){.ui{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-height:42%}}
-</style></head><body>
-<canvas id="c" aria-label="3D model of the KARTOO shop"></canvas>
-<div id="err" hidden>جاري تحميل المجسم…</div>
-<aside class="ui"><a href="./" style="float:left;color:#F4BE2E;font-weight:800;font-size:13px">← النظام</a><span class="logo">KARTOO</span><h1>محل خذ وامشي · 6 × 6 م</h1><p>اسحب للتدوير، عجلة الماوس للتقريب. اضغط على أي قطعة بالقائمة.</p>
-<div class="btns"><button data-v="iso" aria-pressed="true">منظور</button><button data-v="top">من فوق</button><button data-v="front">الواجهة</button><button data-v="kitchen">المطبخ ورا</button><button data-v="cut" aria-pressed="true">قص الجدار</button></div>
-<ol id="legend"></ol></aside>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+html,body{margin:0;height:100%;overflow:hidden;background:#D6DEE5;font-family:"KW Body",system-ui,sans-serif;color:#3A2417}
+#c{position:fixed;inset:0;display:block;width:100%;height:100%}
+.ui{position:fixed;top:14px;right:14px;width:min(330px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-radius:24px;box-shadow:0 20px 50px -25px rgba(58,36,23,.45);padding:16px 18px}
+.ui img{height:54px}
+.ui h1{font:700 20px/1.2 "KW Head",system-ui;margin:6px 0 2px}
+.ui p{margin:0 0 10px;font-size:13px;color:#7B6656}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.btns button{font:800 13px/1 "KW Body",system-ui;height:36px;padding:0 12px;border-radius:999px;border:2px solid #F0E8DA;background:#fff;color:#3A2417;cursor:pointer}
+.btns button.on{background:#F4BE2E;border-color:#F4BE2E}
+ol{margin:0;padding-inline-start:22px;font-size:13.5px;line-height:1.7}
+li{cursor:pointer}li:hover,li.on{color:#D99A1E;font-weight:800}
+li small{color:#A8998B}
+.tip{position:fixed;left:14px;bottom:14px;background:rgba(255,255,255,.9);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800}
+@media(max-width:700px){.ui{top:auto;bottom:0;right:0;left:0;width:auto;max-height:42%;border-radius:22px 22px 0 0}.tip{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="ui">
+  <img src="./assets/kartoo-logo.png" alt="KARTOO">
+  <h1>مجسم المحل 3D</h1>
+  <p>صندوق أبيض مسكّر بالكامل، فيه 3 شبابيك: شباك للمحاسبة وشباكين لاستلام الطلبات.</p>
+  <div class="btns" id="views">
+    <button data-v="front" class="on">من برّا</button><button data-v="corner">من الزاوية</button><button data-v="top">من فوق</button><button data-v="inside">من جوّا</button><button data-v="roof" id="roofBtn">إظهار السقف</button><button data-v="spin">دوران</button>
+  </div>
+  <ol id="legend"></ol>
+</div>
+<div class="tip">اسحب للتدوير · عجلة الماوس للتقريب · كبسة على أي رقم بتروح عليه</div>
+<script src="./assets/three/three.min.js"></script>
+<script src="./assets/three/OrbitControls.js"></script>
 <script>
-(function () {
-if (!window.THREE) { const e = document.getElementById('err'); e.hidden = false; e.textContent = 'المجسم بحاجة اتصال بالإنترنت لتحميل مكتبة 3D.'; return; }
-const cv = document.getElementById('c');
-const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); R.setPixelRatio(Math.min(2, devicePixelRatio)); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
-R.outputEncoding = THREE.sRGBEncoding;
-const S = new THREE.Scene(); S.background = new THREE.Color('#2E211A'); S.fog = new THREE.Fog('#2E211A', 18, 34);
-const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-const ctl = new THREE.OrbitControls(cam, cv); ctl.enableDamping = true; ctl.maxPolarAngle = Math.PI * 0.49; ctl.minDistance = 3; ctl.maxDistance = 20; ctl.target.set(0, 0.8, 0);
-S.add(new THREE.HemisphereLight('#F7F2E6', '#6B5243', 0.75));
-const sun = new THREE.DirectionalLight('#fff', 0.8); sun.position.set(5, 9, 7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 }); S.add(sun);
-const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: o.r ?? 0.7, metalness: o.m ?? 0, transparent: !!o.t, opacity: o.t ?? 1, emissive: o.e || '#000', emissiveIntensity: o.ei ?? 1 });
-const M = { cream: mat('#F7F2E6'), green: mat('#49352A'), greenL: mat('#6B5243'), orange: mat('#C98A2C'), red: mat('#5A4234'), yellow: mat('#F4BE2E'), ink: mat('#241A14'), steel: mat('#C9CDD2', { r: 0.28, m: 0.85 }), steelD: mat('#8D949B', { r: 0.35, m: 0.8 }),
-  wood: mat('#C8925A'), glass: mat('#BFE6FF', { t: 0.22, r: 0.05 }), white: mat('#FAFAFA'), screen: mat('#111', { e: '#49352A', ei: 0.6 }) };
-const box = (w, h, d, m, x, y, z, parent = S) => { const g = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); g.position.set(x, y + h / 2, z); g.castShadow = g.receiveShadow = true; parent.add(g); return g; };
-const cyl = (r, h, m, x, y, z, seg = 24) => { const g = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), m); g.position.set(x, y + h / 2, z); g.castShadow = g.receiveShadow = true; S.add(g); return g; };
-const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; };
-// floor: checker tiles
-const fl = tex(512, 512, (g, w) => { const n = 12, s = w / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = (i + j) % 2 ? '#F5E4C3' : '#241A14'; g.fillRect(i * s, j * s, s, s); } });
-fl.wrapS = fl.wrapT = THREE.RepeatWrapping; fl.repeat.set(1.5, 1.5);
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshStandardMaterial({ map: fl, roughness: 0.6 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; S.add(floor);
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), mat('#2E211A')); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.01; ground.receiveShadow = true; S.add(ground);
-const H = 3;
-box(6, H, 0.12, M.cream, 0, 0, -3.06); box(0.12, H, 6, M.cream, -3.06, 0, 0); box(0.12, H, 6, M.cream, 3.06, 0, 0);
-box(6, 0.12, 0.12, M.green, 0, H - 0.12, 3.06); box(0.12, H, 0.12, M.green, -3.06, 0, 3.06); box(0.12, H, 0.12, M.green, 3.06, 0, 3.06);
-const front = new THREE.Mesh(new THREE.PlaneGeometry(6, H - 0.12), M.glass); front.position.set(0, (H - 0.12) / 2, 3.06); S.add(front);
-// sign
-const signT = tex(1024, 220, (g, w, h) => { g.fillStyle = '#49352A'; g.fillRect(0, 0, w, h); g.font = 'italic 900 150px Rubik, Arial Black, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 16; g.strokeStyle = '#241A14'; g.strokeText('KARTOO', w / 2 + 6, h / 2 + 8); g.fillStyle = '#241A14'; g.fillText('KARTOO', w / 2 + 8, h / 2 + 12); g.fillStyle = '#F4BE2E'; g.fillText('KARTOO', w / 2, h / 2); });
-const sign = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.72, 0.14), [M.green, M.green, M.green, M.green, new THREE.MeshStandardMaterial({ map: signT, emissive: '#ffffff', emissiveMap: signT, emissiveIntensity: 0.35 }), M.green]);
-sign.position.set(0, H + 0.42, 3.12); S.add(sign);
-
-const items = [];
-const label = (n, ar, x, y, z, focus) => { items.push({ n, ar, pos: new THREE.Vector3(x, y, z), focus: focus || new THREE.Vector3(x, 0.6, z) });
-  const t = tex(128, 128, (g) => { g.fillStyle = '#F4BE2E'; g.beginPath(); g.arc(64, 64, 54, 0, 7); g.fill(); g.lineWidth = 10; g.strokeStyle = '#241A14'; g.stroke(); g.fillStyle = '#241A14'; g.font = '900 60px Rubik, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, 64, 68); });
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false })); sp.scale.set(0.34, 0.34, 1); sp.position.set(x, y, z); sp.renderOrder = 10; S.add(sp); items[items.length - 1].sp = sp; };
-const stripes = (w, h) => tex(1024, 256, (g, W, Hh) => { for (let i = 0; i < 32; i++) { g.fillStyle = ['#49352A', '#6B5243'][i % 2]; g.fillRect(i * W / 32, 0, W / 32, Hh); } g.fillStyle = '#F4BE2E'; g.fillRect(0, Hh - 26, W, 26); g.fillStyle = '#C98A2C'; g.fillRect(0, Hh - 40, W, 14);
-  g.font = 'italic 900 120px Rubik, Arial Black'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 14; g.strokeStyle = '#241A14'; g.strokeText('KARTOO', W / 2, Hh / 2 - 10); g.fillStyle = '#F4BE2E'; g.fillText('KARTOO', W / 2, Hh / 2 - 10); });
-// ===== PARTITION (z=0): hides the frying kitchen. Pass window x 0.9..2.1, staff door x -3..-2.2
-const PW = mat('#49352A', { t: 0.22 }); PW.depthWrite = false;
-box(3.1, H, 0.14, PW, -0.65, 0, 0);            // x -2.2 .. 0.9
-box(0.9, H, 0.14, PW, 2.55, 0, 0);             // x 2.1 .. 3.0
-box(1.2, 1.0, 0.14, PW, 1.5, 0, 0);            // under pass
-box(1.2, H - 1.55, 0.14, PW, 1.5, 1.55, 0);    // above pass
-box(0.8, H - 2.1, 0.14, PW, -2.6, 2.1, 0);     // above staff door
-box(1.3, 0.05, 0.5, M.steel, 1.5, 1.0, 0);     // pass shelf
-box(1.2, 0.06, 0.25, mat('#FF8A3D', { e: '#FF6A1F', ei: 1.4 }), 1.5, 1.5, 0); // heat lamp
-const door = box(0.76, 2.05, 0.04, M.yellow, -2.6, 0, 0.05); door.rotation.y = 0.5; door.position.x = -2.85; door.position.z = 0.2;
-label(1, 'جدار فاصل: المطبخ مخفي عن الزبائن', -0.6, 2.4, 0.1);
-label(2, 'شباك التسليم من المطبخ + لمبة تسخين', 1.5, 1.85, 0.05);
-label(3, 'باب الموظفين للمطبخ', -2.6, 2.3, 0.2);
-// ===== BACK KITCHEN (z -3..0)
-box(0.75, 2, 0.75, M.steel, -2.55, 0, -2.55); box(0.68, 1.6, 0.02, M.glass, -2.55, 0.25, -2.17); label(4, 'فريزر −18°C للبطاطا', -2.55, 2.25, -2.55);
-[-1.55, -0.6].forEach((x, i) => { box(0.8, 1.55, 0.8, M.steel, x, 0, -2.5); box(0.8, 0.12, 0.8, M.ink, x, 1.55, -2.5); box(0.5, 0.32, 0.02, M.glass, x, 0.95, -2.09); box(0.5, 0.18, 0.12, M.yellow, x, 0.55, -2.05);
-  box(0.18, 0.06, 0.02, mat('#6B5243', { e: '#6B5243', ei: 1 }), x + 0.2, 1.38, -2.09); label(5 + i, 'ماكينة قلي أوتوماتيك ' + (i + 1), x, 2.0, -2.5); });
-box(1.1, 0.9, 0.7, M.steel, 0.55, 0, -2.6); box(1.0, 0.08, 0.6, M.steelD, 0.55, 0.9, -2.6); label(7, 'محطة تصفية البطاطا', 0.55, 1.5, -2.6);
-box(0.9, 2, 0.72, M.steel, 1.75, 0, -2.6); box(0.8, 1.7, 0.02, M.glass, 1.75, 0.15, -2.23); label(8, 'ثلاجة 1 (+4°C)', 1.75, 2.25, -2.6);
-box(0.9, 2, 0.72, M.steel, 2.6, 0, -2.6); box(0.8, 1.7, 0.02, M.glass, 2.6, 0.15, -2.23); label(9, 'ثلاجة 2 (+4°C) صوصات وفواكه', 2.6, 2.25, -2.15);
-box(0.7, 0.9, 1.3, M.steel, -2.65, 0, -1.25); box(0.5, 0.12, 0.5, M.steelD, -2.65, 0.82, -1.5); box(0.5, 0.12, 0.5, M.steelD, -2.65, 0.82, -0.95); cyl(0.03, 0.35, M.steel, -2.9, 0.92, -1.25); label(10, 'مغسلة حوضين + سخان', -2.65, 1.6, -1.25);
-box(0.4, 0.25, 0.35, M.steel, -2.75, 0.85, -0.4); label(11, 'مغسلة يدين', -2.75, 1.45, -0.4);
-box(1.4, 0.9, 0.7, M.steel, -0.6, 0, -1.2); box(0.5, 0.03, 0.35, M.white, -0.85, 0.9, -1.2); box(0.3, 0.12, 0.3, M.ink, -0.25, 0.9, -1.2); label(12, 'طاولة تجهيز + ميزان', -0.6, 1.4, -1.2);
-box(0.7, 0.9, 1.5, M.steel, 2.65, 0, -1.0); cyl(0.13, 0.42, M.orange, 2.65, 0.9, -1.5); cyl(0.11, 0.38, M.ink, 2.65, 0.9, -1.0); box(0.25, 0.42, 0.25, M.greenL, 2.65, 0.9, -0.55); label(13, 'محطة العصير', 2.65, 1.6, -1.0);
-box(2.0, 0.04, 0.35, M.steel, -1.0, 2.15, -2.85); box(2.0, 0.04, 0.35, M.steel, -1.0, 2.5, -2.85);
-const ktab = box(0.3, 0.2, 0.02, mat('#111', { e: '#F4BE2E', ei: 0.4 }), 0.9, 1.45, -0.09); label(14, 'تابلت المطبخ (الطلبات)', 0.9, 1.95, -0.3);
-// ===== FRONT SERVICE (z 0.15..1.4) : staff aisle then counter at z=1.15
-const CZ = 1.15;
-// cashier counter (left) x -2.9..-0.2
-box(2.7, 1.0, 0.6, M.green, -1.55, 0, CZ); box(2.8, 0.06, 0.7, M.wood, -1.55, 1.0, CZ);
-const f1 = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 0.95), new THREE.MeshStandardMaterial({ map: stripes() })); f1.position.set(-1.55, 0.5, CZ + 0.305); S.add(f1);
-box(0.4, 0.04, 0.3, M.ink, -1.6, 1.06, CZ - 0.05); const pos = box(0.45, 0.32, 0.03, M.screen, -1.6, 1.15, CZ - 0.1); pos.rotation.x = -0.25; label(15, 'الكاشير POS + درج نقود', -1.6, 1.8, CZ - 0.05);
-const cd = box(0.36, 0.24, 0.03, mat('#111', { e: '#C98A2C', ei: 0.5 }), -1.1, 1.2, CZ + 0.2); label(16, 'شاشة الزبون (السلة والسعر)', -1.1, 1.7, CZ + 0.25);
-box(0.2, 0.15, 0.22, M.white, -2.1, 1.06, CZ - 0.05); label(17, 'طابعة فواتير 80mm', -2.1, 1.5, CZ - 0.05);
-box(0.3, 0.03, 0.2, M.ink, -0.65, 1.06, CZ + 0.15); label(18, 'جهاز الدفع (Click · Visa · Uzcard)', -0.65, 1.45, CZ + 0.2);
-// seasoning & handoff counter (right) x -0.1..3.0
-box(3.0, 0.95, 0.6, M.orange, 1.45, 0, CZ); box(3.1, 0.06, 0.7, M.wood, 1.45, 0.95, CZ);
-const f2 = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.9), new THREE.MeshStandardMaterial({ map: stripes() })); f2.position.set(1.45, 0.47, CZ + 0.305); S.add(f2);
-box(1.2, 0.1, 0.45, M.steelD, 0.7, 1.01, CZ - 0.05); [0.3, 0.55, 0.8, 1.05].forEach((x, i) => cyl(0.06, 0.13, [M.yellow, M.red, M.orange, M.cream][i], x, 1.11, CZ - 0.05)); label(19, 'محطة التبهير: 7 بهارات + شيكر', 0.7, 1.6, CZ - 0.05);
-box(0.5, 0.12, 0.3, M.white, 1.65, 1.01, CZ - 0.05); [1.5, 1.62, 1.74].forEach((x, i) => cyl(0.035, 0.05, [M.red, M.cream, M.orange][i], x, 1.13, CZ - 0.05)); label(20, 'علب الصوص 30 مل بغطاء متحرك', 1.65, 1.55, CZ - 0.05);
-box(1.0, 0.04, 0.35, M.steel, 2.45, 1.4, CZ); box(1.0, 0.06, 0.2, mat('#FF8A3D', { e: '#FF6A1F', ei: 1.2 }), 2.45, 1.85, CZ); [2.15, 2.45, 2.75].forEach((x, i) => cyl(0.06, 0.16, [M.yellow, M.orange, M.red][i], x, 1.44, CZ)); label(21, 'رف تسليم الطلب للزبون', 2.45, 2.2, CZ);
-// TV menu board facing customers, hung on partition
-const tvT = tex(1024, 576, (g, w, h) => { g.fillStyle = '#49352A'; g.fillRect(0, 0, w * 0.62, h); g.fillStyle = '#17120E'; g.fillRect(w * 0.62, 0, w, h);
-  [['#F4BE2E', 'S', '18 000'], ['#C98A2C', 'M', '25 000'], ['#5A4234', 'L', '32 000']].forEach(([c, t, p], i) => { g.fillStyle = c; g.fillRect(40 + i * 200, 150, 170, 260); g.fillStyle = '#241A14'; g.font = '900 90px Rubik, Arial'; g.fillText(t, 95 + i * 200, 270); g.font = '800 34px Rubik, Arial'; g.fillText(p, 60 + i * 200, 370); });
-  g.font = 'italic 900 90px Rubik, Arial Black'; g.fillStyle = '#F4BE2E'; g.fillText('KARTOO', 40, 105);
-  g.fillStyle = '#C98A2C'; g.fillRect(w * 0.62, 0, w, 70); g.fillStyle = '#fff'; g.font = '900 34px Rubik, Arial'; g.fillText('PREPARING', w * 0.64, 48);
-  g.fillStyle = '#F4BE2E'; g.fillRect(w * 0.62, 300, w, 70); g.fillStyle = '#241A14'; g.fillText('READY', w * 0.64, 348);
-  g.font = '900 64px Rubik, Arial'; g.fillStyle = '#F7F2E6'; g.fillText('128  129', w * 0.64, 170); g.fillRect(w * 0.64, 400, 150, 100); g.fillStyle = '#241A14'; g.fillText('127', w * 0.66, 474); });
-const tvMat = new THREE.MeshStandardMaterial({ map: tvT, emissive: '#fff', emissiveMap: tvT, emissiveIntensity: 0.5 });
-[-1.3, 0.2].forEach((x) => { const tv = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.8, 0.06), [M.ink, M.ink, M.ink, M.ink, tvMat, M.ink]); tv.position.set(x, 2.35, 0.12); S.add(tv); });
-label(22, 'شاشات المنيو وأرقام الطلبات (قدام الناس)', -0.55, 2.95, 0.2);
-// ===== CUSTOMER ZONE (z 1.5..3): standing queue only, no seating
-[-2.4, -1.4, -0.4].forEach((x) => { cyl(0.04, 0.95, M.ink, x, 0, 2.0); cyl(0.07, 0.03, M.ink, x, 0, 2.0); });
-box(2.0, 0.05, 0.03, M.red, -1.4, 0.9, 2.0); label(23, 'خط الدور (بدون جلسات · خذ وامشي)', -1.4, 1.35, 2.0);
-const mT = tex(256, 256, (g) => { g.fillStyle = '#E9B04C'; g.strokeStyle = '#241A14'; g.lineWidth = 10; g.beginPath(); g.ellipse(128, 140, 90, 100, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#241A14'; g.beginPath(); g.ellipse(96, 128, 12, 16, 0, 0, 7); g.ellipse(160, 128, 12, 16, 0, 0, 7); g.fill(); g.lineWidth = 9; g.beginPath(); g.arc(128, 160, 36, 0.2, Math.PI - 0.2); g.stroke(); });
-const ms = new THREE.Sprite(new THREE.SpriteMaterial({ map: mT })); ms.scale.set(0.9, 0.9, 1); ms.position.set(2.5, 0.5, 2.5); S.add(ms); label(24, 'ستاند البطاطا الضاحكة + QR للطلب', 2.5, 1.15, 2.5);
-const door2 = box(1.0, 2.2, 0.04, M.glass, 1.2, 0, 3.0); label(25, 'باب الدخول الزجاجي', 1.2, 2.45, 3.0);
-[-1.5, 0.8, 2.2].forEach((x) => { cyl(0.18, 0.12, M.yellow, x, H - 0.4, 1.9); const p = new THREE.PointLight('#FFD28A', 0.35, 6); p.position.set(x, H - 0.5, 1.9); S.add(p); });
-// legend
-const lg = document.getElementById('legend');
-lg.innerHTML = items.map((it, i) => `<li data-i="${i}">${it.ar}</li>`).join('');
-const views = { cut: null, iso: [[-5.2, 8.2, 8.6], [1.6, 0.6, 0.3]], top: [[0.01, 13, 0.01], [0, 0, 0]], front: [[0, 2.2, 9], [0, 1.4, 0]], kitchen: [[0.5, 3.4, -0.2], [0, 0.8, -2.0]] };
-let anim = null;
-const go = (p, t) => { anim = { p0: cam.position.clone(), t0: ctl.target.clone(), p1: new THREE.Vector3(...p), t1: new THREE.Vector3(...t), k: 0 }; };
-cam.position.set(...views.iso[0]);
-document.querySelectorAll('[data-v]').forEach((b) => b.onclick = () => { if (b.dataset.v === 'cut') { const on = PW.opacity > 0.5; PW.opacity = on ? 0.18 : 1; PW.depthWrite = !on; b.setAttribute('aria-pressed', on); return; } document.querySelectorAll('[data-v]').forEach((x) => x.setAttribute('aria-pressed', x === b)); go(...views[b.dataset.v]); });
-lg.addEventListener('click', (e) => { const li = e.target.closest('li'); if (!li) return; const it = items[+li.dataset.i]; lg.querySelectorAll('li').forEach((x) => x.classList.toggle('on', x === li));
-  items.forEach((x) => x.sp.scale.set(0.34, 0.34, 1)); it.sp.scale.set(0.55, 0.55, 1); const f = it.focus; go([f.x + 2.2, 2.6, f.z + 2.8], [f.x, 0.9, f.z]); });
-const size = () => { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }; addEventListener('resize', size); size();
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-(function loop() { requestAnimationFrame(loop); if (anim) { anim.k = Math.min(1, anim.k + (reduce ? 1 : 0.04)); const e = 1 - Math.pow(1 - anim.k, 3); cam.position.lerpVectors(anim.p0, anim.p1, e); ctl.target.lerpVectors(anim.t0, anim.t1, e); if (anim.k >= 1) anim = null; } ctl.update(); R.render(S, cam); })();
+// ---------- scene ----------
+const cv=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene();S.background=new THREE.Color('#D6DEE5');S.fog=new THREE.Fog('#D6DEE5',35,70);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;
+const cam=new THREE.PerspectiveCamera(45,1,.05,200);
+const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.495;ctl.minDistance=1.2;ctl.maxDistance=30;
+S.add(new THREE.HemisphereLight('#ffffff','#d9d4cc',.75));
+const sun=new THREE.DirectionalLight('#fff6e8',.9);sun.position.set(8,12,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10});S.add(sun);
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,metalness:0,...o});
+const WHITE=M('#FFFFFF',{roughness:.85}),STEEL=M('#C9CDD2',{metalness:.75,roughness:.32}),DARK=M('#2B2B2E',{roughness:.4}),GOLD=M('#F4BE2E',{roughness:.45}),WOOD=M('#E9DCC6',{roughness:.7}),CHOC=M('#3A2417',{roughness:.6});
+const GLASS=new THREE.MeshStandardMaterial({color:'#dff2ff',transparent:true,opacity:.22,roughness:.05,metalness:.1,depthWrite:false});
+const EDGE=new THREE.LineBasicMaterial({color:'#C9C3B8'});
+function box(w,h,d,mat,x,y,z,parent=S){const geo=new THREE.BoxGeometry(w,h,d),m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;if(mat===WHITE)m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),EDGE));parent.add(m);return m}
+// ground + street
+const g=new THREE.Mesh(new THREE.PlaneGeometry(80,80),M('#B9C0C6',{roughness:1}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;S.add(g);
+box(14,.02,3,M('#CDD2D6',{roughness:1}),0,.01,4.4);// sidewalk in front of the windows
+// ---------- building: closed white box (7 × 5 × 3.2 m) ----------
+const W=7,D=5,H=3.2,T=.15,FZ=D/2;
+const shop=new THREE.Group();S.add(shop);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(W-T,D-T),(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#F2F2EF';x.fillRect(0,0,256,256);x.strokeStyle='#DEDBD4';x.lineWidth=2;for(let i=0;i<=256;i+=32){x.beginPath();x.moveTo(i,0);x.lineTo(i,256);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(256,i);x.stroke()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(4,3);return M('#ffffff',{map:t,roughness:.9})})());floor.rotation.x=-Math.PI/2;floor.position.y=.02;floor.receiveShadow=true;shop.add(floor);
+// windows on the front (x centres) — 1 payment + 2 pickup
+const WIN=[{x:-2.35,w:1.05,name:'pay'},{x:.35,w:1.05,name:'p1'},{x:1.75,w:1.05,name:'p2'}],SILL=1.0,WH=.95;
+// front wall built from pieces around the openings
+(function front(){
+  const pieces=[];let cur=-W/2;
+  for(const o of WIN){const a=o.x-o.w/2,b=o.x+o.w/2;pieces.push([cur,a,0,H]);pieces.push([a,b,0,SILL]);pieces.push([a,b,SILL+WH,H]);cur=b}
+  pieces.push([cur,W/2,0,H]);
+  for(const[a,b,y0,y1] of pieces)box(b-a,y1-y0,T,WHITE,(a+b)/2,(y0+y1)/2,FZ,shop);
+  for(const o of WIN){// gold frames + sliding glass + outside ledge
+    box(o.w+.08,.06,T+.06,GOLD,o.x,SILL-.03,FZ,shop);box(o.w+.08,.06,T+.06,GOLD,o.x,SILL+WH+.03,FZ,shop);
+    box(.06,WH+.12,T+.06,GOLD,o.x-o.w/2-.01,SILL+WH/2,FZ,shop);box(.06,WH+.12,T+.06,GOLD,o.x+o.w/2+.01,SILL+WH/2,FZ,shop);
+    const gl=box(o.w/2,WH,.02,GLASS,o.x+o.w/4,SILL+WH/2,FZ+.02,shop);gl.castShadow=false;
+    box(o.w+.1,.05,.32,WHITE,o.x,SILL-.02,FZ+.2,shop);
+  }
 })();
-</script><script src="./config.js"></script><script src="./assets/karto-i18n.js"></script><script src="./assets/karto-lite.js"></script>
-</body></html>
+box(T,H,D,WHITE,-W/2,H/2,0,shop);box(T,H,D,WHITE,W/2,H/2,0,shop);
+// back wall with the staff door
+(function back(){const dx=2.4,dw=.95,dh=2.1;box(dx-dw/2+W/2,H,T,WHITE,(-W/2+dx-dw/2)/2,H/2,-FZ,shop);box(W/2-(dx+dw/2),H,T,WHITE,(dx+dw/2+W/2)/2,H/2,-FZ,shop);box(dw,H-dh,T,WHITE,dx,dh+(H-dh)/2,-FZ,shop);box(dw-.04,dh-.02,.06,M('#E8E8E4'),dx,dh/2,-FZ,shop);box(.04,.25,.05,STEEL,dx+.3,1.0,-FZ-.06,shop)})();
+const roof=box(W+.1,.14,D+.1,WHITE,0,H+.07,0,shop);roof.visible=false;
+// thin gold band around the top edge
+box(W+.04,.1,.04,GOLD,0,H-.08,FZ+T/2+.02,shop);box(W+.04,.1,.04,GOLD,0,H-.08,-FZ-T/2-.02,shop);box(.04,.1,D+.04,GOLD,-W/2-T/2-.02,H-.08,0,shop);box(.04,.1,D+.04,GOLD,W/2+T/2+.02,H-.08,0,shop);
+// ---------- textures ----------
+const TL=new THREE.TextureLoader();
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return{t,c,x}}
+function plane(w,h,mat,x,y,z,ry=0,parent=shop){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(x,y,z);m.rotation.y=ry;parent.add(m);return m}
+// logo on the facade and on both side walls
+TL.load('./assets/kartoo-logo.png',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=8;const lm=new THREE.MeshStandardMaterial({map:t,roughness:.85});
+  plane(1.4,1.19,lm,-1.1,2.5,FZ+T/2+.01);plane(2.2,1.86,lm,0,1.9,-W/2-T/2-.01,-Math.PI/2).position.set(-W/2-T/2-.01,1.85,0);plane(2.2,1.86,lm,W/2+T/2+.01,1.85,0,Math.PI/2)});
+// LED screens built into the wall
+const imgs={};['bowl','pack','box','juice-mango','can-berry','pouch-lemon'].forEach(n=>{const i=new Image();i.src='../img/'+n+'.webp';imgs[n]=i});
+const menu=canvasTex(1024,640,()=>{});const ready=canvasTex(1024,240,()=>{});
+function drawScreens(){
+  let x=menu.x,w=1024,h=640;x.fillStyle='#ffffff';x.fillRect(0,0,w,h);x.fillStyle='#F4BE2E';x.fillRect(0,0,w,86);x.fillStyle='#3A2417';x.font='800 50px "KW Head",sans-serif';x.textAlign='center';x.fillText('KARTOO · MENU',w/2,62);
+  [['pack','S','18 000'],['bowl','M','25 000'],['box','L','33 000']].forEach(([n,s,p],i)=>{const cx=170+i*342;if(imgs[n].complete)x.drawImage(imgs[n],cx-130,110,260,260);x.fillStyle='#3A2417';x.font='800 64px "KW Head",sans-serif';x.fillText(s,cx,440);x.font='800 40px "KW Body",sans-serif';x.fillText(p,cx,500)});
+  x.fillStyle='#F7F2E6';x.fillRect(0,540,w,100);x.fillStyle='#3A2417';x.font='800 34px "KW Body",sans-serif';x.fillText('Sharbat · Сок · Juice  17 000',w/2,603);menu.t.needsUpdate=true;
+  x=ready.x;w=1024;h=240;x.fillStyle='#111';x.fillRect(0,0,w,h);x.fillStyle='#F4BE2E';x.font='800 52px "KW Head",sans-serif';x.textAlign='left';x.fillText('TAYYOR ✓',40,80);x.font='800 120px "KW Head",sans-serif';x.fillStyle='#fff';['101','102','104','107'].forEach((n,i)=>x.fillText(n,40+i*245,205));ready.t.needsUpdate=true}
+setTimeout(drawScreens,300);setTimeout(drawScreens,1500);
+box(1.22,.8,.06,DARK,-1.1,1.35,FZ+T/2+.03,shop);plane(1.14,.71,new THREE.MeshBasicMaterial({map:menu.t,toneMapped:false}),-1.1,1.35,FZ+T/2+.065);
+box(2.62,.62,.06,DARK,1.05,2.42,FZ+T/2+.03,shop);plane(2.54,.54,new THREE.MeshBasicMaterial({map:ready.t,toneMapped:false}),1.05,2.42,FZ+T/2+.065);
+// glass display case with golden fries, mounted on the outside wall
+(function fries(){const gx=2.95,gy=1.45,gw=.62,gh=1.25,gd=.34,grp=new THREE.Group();grp.position.set(gx,gy,FZ+T/2+gd/2+.01);shop.add(grp);
+  box(gw+.06,.06,gd+.04,GOLD,0,-gh/2,0,grp);box(gw+.06,.06,gd+.04,GOLD,0,gh/2,0,grp);box(gw,gh,.02,WHITE,0,0,-gd/2,grp);
+  const gm=new THREE.Mesh(new THREE.BoxGeometry(gw,gh,gd),GLASS);grp.add(gm);
+  const fm=M('#F2B93B',{roughness:.55});const geo=new THREE.BoxGeometry(.024,.24,.024);
+  for(let i=0;i<260;i++){const f=new THREE.Mesh(geo,fm);f.position.set((Math.random()-.5)*(gw-.06),-gh/2+.08+Math.random()*(gh-.2)*Math.pow(Math.random(),.35),(Math.random()-.5)*(gd-.06));f.rotation.set((Math.random()-.5)*1.6,Math.random()*3,(Math.random()-.5)*1.6);f.scale.y=.7+Math.random()*.6;grp.add(f)}
+  // spot light inside the case
+  const l=new THREE.PointLight('#ffe7a8',.6,1.4);l.position.set(0,gh/2-.1,0);grp.add(l)})();
+// ---------- inside ----------
+const IN=new THREE.Group();shop.add(IN);
+// front counter along the windows (inside)
+box(W-T*2-.1,.95,.62,WHITE,0,.475,FZ-.42,IN);box(W-T*2-.1,.04,.66,WOOD,0,.97,FZ-.42,IN);
+// cashier: POS, cash drawer, card terminal
+box(.42,.3,.05,DARK,-2.35,1.18,FZ-.5,IN).rotation.x=-.25;box(.06,.18,.06,DARK,-2.35,1.03,FZ-.52,IN);box(.42,.1,.36,DARK,-2.35,1.04,FZ-.38,IN);box(.08,.14,.05,DARK,-2.0,1.06,FZ-.25,IN);
+// seasoning station behind the pickup windows (7 jars + sauce cups)
+['#C9761E','#7A2E14','#F0A21E','#B5321B','#EDE6CF','#6E7A2E','#E2D2A6'].forEach((c,i)=>{const j=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.13,16),M(c));j.position.set(-.2+i*.11,1.06,FZ-.55);IN.add(j);const lid=new THREE.Mesh(new THREE.CylinderGeometry(.047,.047,.03,16),M('#C98A4B'));lid.position.set(-.2+i*.11,1.14,FZ-.55);IN.add(lid)});
+for(let i=0;i<6;i++){const cup=new THREE.Mesh(new THREE.CylinderGeometry(.04,.035,.04,14),M(['#C8231B','#F1EAD2','#5A2412','#F4A51C'][i%4]));cup.position.set(1.2+i*.12,1.0,FZ-.55);IN.add(cup)}
+box(.5,.5,.45,STEEL,2.6,1.25,FZ-.55,IN);// heat lamp holding shelf (finished orders)
+// juice fridge (glass door) next to the cashier
+box(.62,1.9,.6,WHITE,-3.05,.95,.95,IN);box(.02,1.6,.5,GLASS,-2.73,1.0,.95,IN);for(let s=0;s<4;s++)for(let k=0;k<4;k++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.18,10),M(['#FFB52E','#E0457B','#D7E86A'][(s+k)%3]));b.position.set(-2.95,.35+s*.42,.75+k*.13);IN.add(b)}
+// low partition between the service front and the kitchen (pass-through)
+box(4.2,1.2,.08,WHITE,-.7,.6,.35,IN);
+// kitchen line along the back wall: freezer · 2 fryers · salting/warming station · oil filter
+const BZ=-FZ+.45;
+box(1.0,.88,.68,WHITE,-2.2,.44,BZ,IN);box(1.0,.04,.68,STEEL,-2.2,.9,BZ,IN);// chest freezer (frozen fries)
+for(const fx of [-1.15,-.35]){box(.72,.92,.75,STEEL,fx,.46,BZ,IN);for(const s of[-.17,.17]){box(.3,.02,.42,M('#2A2416',{roughness:.2,metalness:.3}),fx+s,.93,BZ+.05,IN);box(.26,.14,.3,STEEL,fx+s,1.03,BZ+.1,IN).material=M('#9aa0a6',{metalness:.8,roughness:.3})}}
+box(.9,.9,.7,STEEL,.6,.45,BZ,IN);box(.86,.08,.62,M('#E9B44C'),.6,.92,BZ,IN);box(.9,.04,.5,DARK,.6,1.62,BZ-.05,IN);// salting tray + heat lamp
+box(.55,.7,.5,STEEL,1.45,.35,BZ,IN);// oil filter cart
+// hood over the fryers
+const hood=box(3.0,.5,.95,STEEL,-.6,2.55,BZ+.05,IN);box(.45,.4,.45,STEEL,-.6,3.0,BZ-.15,IN);
+// kitchen screen (KDS)
+box(.62,.38,.04,DARK,-.75,1.95,-FZ+.1,IN);plane(.58,.34,new THREE.MeshBasicMaterial({color:'#F4BE2E'}),-.75,1.95,-FZ+.125,0,IN);
+// 2 tall fridges on the left wall (sauces, juices, stock)
+for(const fz of[-1.55,-.8]){box(.7,2.0,.68,WHITE,-3.05,1.0,fz,IN);box(.02,1.8,.02,STEEL,-2.69,1.05,fz+.25,IN)}
+// right wall: hand-wash sink, prep table with sink, shelves
+box(.45,.85,.45,STEEL,3.05,.43,-1.75,IN);box(.36,.06,.32,M('#aab2ba',{metalness:.6}),3.05,.86,-1.75,IN);
+box(.6,.9,1.3,STEEL,3.0,.45,-.6,IN);box(.4,.05,.4,M('#aab2ba',{metalness:.6}),3.0,.92,-.9,IN);
+for(let s=0;s<4;s++)box(.4,.03,1.0,STEEL,3.1,.4+s*.5,.75,IN);for(const z of[.27,1.23])box(.03,2.0,.03,STEEL,3.1,1.0,z,IN);
+for(let s=0;s<3;s++)for(let k=0;k<3;k++)box(.3,.22,.25,M('#D9C6A3'),3.1,.55+s*.5,.45+k*.3,IN);
+// staff lockers near the back door
+box(.9,1.8,.4,M('#EDEBE6'),2.4,.9,-FZ+.35+.0,IN).position.x=1.6;
+// ---------- labels ----------
+const LAB=[];
+function label(n,txt,x,y,z,view){const {t}=canvasTex(512,128,(c,w,h)=>{c.fillStyle='rgba(58,36,23,.9)';const r=60;c.beginPath();c.moveTo(r,8);c.arcTo(w-8,8,w-8,h-8,r);c.arcTo(w-8,h-8,8,h-8,r);c.arcTo(8,h-8,8,8,r);c.arcTo(8,8,w-8,8,r);c.fill();c.fillStyle='#F4BE2E';c.beginPath();c.arc(64,64,40,0,7);c.fill();c.fillStyle='#3A2417';c.font='800 46px sans-serif';c.textAlign='center';c.fillText(n,64,80);c.fillStyle='#fff';c.font='700 40px Tahoma,sans-serif';c.textAlign='right';c.direction='rtl';c.fillText(txt,w-34,78)});
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.scale.set(1.1,.275,1);sp.position.set(x,y,z);sp.renderOrder=10;S.add(sp);LAB.push({n,txt,sp,view});}
+const L=[
+ ['شباك المحاسبة (الكاشير)',-2.35,2.15,FZ+.5,[-2.35,1.6,6.2,-2.35,1.3,FZ]],
+ ['شباك استلام 1',.35,2.05,FZ+.5,[.35,1.6,6,.35,1.3,FZ]],
+ ['شباك استلام 2',1.75,2.05,FZ+.5,[1.75,1.6,6,1.75,1.3,FZ]],
+ ['شاشة المنيو LED',-1.15,.7,FZ+.5,[-1.15,1.4,5,-1.15,1.35,FZ]],
+ ['شاشة الطلبات الجاهزة',1.05,3.0,FZ+.5,[1.05,2.4,5.2,1.05,2.4,FZ]],
+ ['واجهة البطاطا الزجاجية',2.95,2.35,FZ+.6,[3.6,1.5,4.6,2.95,1.45,FZ]],
+ ['الكاونتر: نقطة البيع والدرج',-2.35,1.75,FZ-.5,[-2.0,2.6,4.2,-2.35,1,FZ-.4]],
+ ['محطة البهارات والصوصات',.4,1.6,FZ-.5,[.4,2.7,4.0,.4,1,FZ-.5]],
+ ['رف الطلبات الجاهزة',2.6,1.9,FZ-.5,[2.3,2.7,4.0,2.6,1.2,FZ-.5]],
+ ['ثلاجة العصائر',-3.05,2.2,.95,[-1.2,2.4,2.6,-3.05,1,.95]],
+ ['فريزر البطاطا المجمدة',-2.2,1.35,BZ,[-1.6,2.6,1.4,-2.2,.6,BZ]],
+ ['قلايتين مزدوجتين',-.75,1.5,BZ+.3,[-.75,2.4,1.6,-.75,.9,BZ]],
+ ['محطة التمليح والتسخين',.6,2.0,BZ+.3,[.6,2.4,1.6,.6,.9,BZ]],
+ ['فلتر الزيت',1.45,.95,BZ+.3,[1.4,2.2,1.4,1.45,.4,BZ]],
+ ['شفاط فوق القلايات',-.6,3.1,BZ+.6,[-.6,2.6,2.2,-.6,2.5,BZ]],
+ ['ثلاجتين (صوص · مخزون)',-3.05,2.35,-1.15,[-1.2,2.6,-.4,-3.05,1,-1.15]],
+ ['مغسلة إيدين + طاولة تحضير',3.0,1.4,-1.2,[1.4,2.4,-.4,3.0,.8,-1.2]],
+ ['رفوف التخزين',3.1,2.35,.75,[1.4,2.4,1.8,3.1,1,.75]],
+ ['باب الموظفين + خزائن',2.0,2.4,-FZ+.3,[1.6,2.2,-.2,2.2,1.1,-FZ]],
+];
+L.forEach((a,i)=>label(i+1,a[0],a[1],a[2],a[3],a[4]));
+document.getElementById('legend').innerHTML=L.map((a,i)=>`<li data-i="${i}">${a[0]}</li>`).join('');
+// ---------- views ----------
+let fly=null,spin=false;
+function labels(mode){LAB.forEach((l,i)=>l.sp.visible=mode==='all'||(mode==='out'?i<6:i>=6))}
+function go(p,t){fly={p0:cam.position.clone(),t0:ctl.target.clone(),p:new THREE.Vector3(...p),t:new THREE.Vector3(...t),k:0}}
+const OX=innerWidth>900?1.9:0;
+const V={front:[[OX,2.0,10.5],[OX,1.5,0]],corner:[[8.5+OX,6,9],[OX,1.2,0]],top:[[OX,13,2.2],[OX,0,0]],inside:[[2.2,1.75,1.3],[-1.2,1.1,-1.6]]};
+function setRoof(v){roof.visible=v;document.getElementById('roofBtn').textContent=v?'إخفاء السقف':'إظهار السقف';document.getElementById('roofBtn').classList.toggle('on',v)}
+document.getElementById('views').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;
+  if(v==='roof')return setRoof(!roof.visible);
+  if(v==='spin'){spin=!spin;ctl.autoRotate=spin;b.classList.toggle('on',spin);return}
+  document.querySelectorAll('#views button[data-v]').forEach(x=>{if(['front','corner','top','inside'].includes(x.dataset.v))x.classList.toggle('on',x===b)});
+  if(v==='top'||v==='inside')setRoof(false);labels(v==='top'||v==='inside'?'in':'out');go(...V[v])};
+document.getElementById('legend').onclick=e=>{const li=e.target.closest('li');if(!li)return;const i=+li.dataset.i,a=L[i][4];labels(i<6?'out':'in');if(i>=6)setRoof(false);document.querySelectorAll('li').forEach(x=>x.classList.toggle('on',x===li));go([a[0],a[1],a[2]],[a[3],a[4],a[5]])};
+cam.position.set(...V.front[0]);ctl.target.set(...V.front[1]);labels('out');
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
+(function loop(){requestAnimationFrame(loop);if(fly){fly.k=Math.min(1,fly.k+.03);const e=1-Math.pow(1-fly.k,3);cam.position.lerpVectors(fly.p0,fly.p,e);ctl.target.lerpVectors(fly.t0,fly.t,e);if(fly.k>=1)fly=null}ctl.update();R.render(S,cam)})();
+</script>
+</body>
+</html>

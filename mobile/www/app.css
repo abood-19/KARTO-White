@@ -116,3 +116,15 @@ body{background:#fff}
 .jx .jshow__pic img{height:100%;max-width:80%}
 .jx__name b{font-size:24px}
 @media(max-width:420px){.jx .jshow__pic{height:250px}.jx .jshow__word{font-size:120px}}
+/* banner: text and picture side by side, never on top of each other */
+.ban{height:auto;min-height:220px}
+.ban__s{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px;padding:20px 22px 34px}
+.ban__s:not(.on){position:absolute;inset:0}
+.ban__s.on{position:relative}
+.ban__txt{position:static;width:auto;padding:0!important;min-width:0}
+.ban__txt b{font-size:clamp(20px,4.2vw,32px);overflow-wrap:anywhere}
+.ban__pic{position:relative;height:100%;min-height:170px}
+.ban__s .ban__pic img,.ban__s .ban__pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:0}
+@media(max-width:420px){.ban__s{grid-template-columns:1.1fr 1fr;padding:16px 16px 30px}.ban__txt span{display:none}.ban__pic{min-height:150px}}
+.msec{margin-top:10px}
+.h2row .cnt{font:800 13px/1 var(--body);color:var(--ink2);background:var(--cream);padding:6px 10px;border-radius:999px}

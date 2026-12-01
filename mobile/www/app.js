@@ -27,9 +27,9 @@ function products() {
     P.push({ key: 'combo:' + c.id, cat: 'combos', img: c.img, name: L(c.name), sub: `${L(s.name)} · ${c.seasonings.map((id) => L(menu.seasonings.find((x) => x.id === id)?.name)).join(', ')}`, price: itemUnit(menu, it), tag: t('comboOf'), open: () => openFries(c.size, c) });
   }
   for (const s of menu.sizes) { const p = packFor(menu, s.id); P.push({ key: 'fries:' + s.id, cat: 'fries', img: p.img, name: `${t('fries')} · ${L(s.name)}`, sub: `${s.grams} ${t('grams')} · ${freeSeas(s.freeSeasonings)}`, price: s.price, open: () => openFries(s.id) }); }
-  for (const f of FLAVORS) for (const m of FORMATS) { const d = menu.drinks.find((x) => x.id === drinkId(f.id, m)); if (d && d.available !== false) P.push({ key: 'drink:' + d.id, cat: 'juices', img: d.img, name: L(d.name), sub: t('juiceLead'), price: d.price, open: () => openJuice(d.id) }); }
-  for (const s of menu.sauces) P.push({ key: 'sauce:' + s.id, cat: 'sauces', img: s.img, name: L(s.name), sub: t('saucesLead', { p: plain(money(s.price)) }), price: s.price, open: () => openSimple('sauce', s.id) });
-  for (const s of menu.seasonings) { const d = menu.drinks.find((x) => x.id === 'shaker-' + s.id); if (d) P.push({ key: 'drink:' + d.id, cat: 'seasonings', img: d.img, name: L(d.name), sub: t('jarsLead'), price: d.price, open: () => openSimple('drink', d.id) }); }
+  for (const f of FLAVORS) for (const m of FORMATS) { const d = menu.drinks.find((x) => x.id === drinkId(f.id, m)); if (d && d.available !== false) P.push({ key: 'drink:' + d.id, cat: 'juices', img: d.img, name: L(d.name), sub: '', price: d.price, open: () => openJuice(d.id) }); }
+  for (const s of menu.sauces) P.push({ key: 'sauce:' + s.id, cat: 'sauces', img: s.img, name: L(s.name), sub: '', price: s.price, open: () => openSimple('sauce', s.id) });
+  for (const s of menu.seasonings) { const d = menu.drinks.find((x) => x.id === 'shaker-' + s.id); if (d) P.push({ key: 'drink:' + d.id, cat: 'seasonings', img: d.img, name: L(d.name), sub: '', price: d.price, open: () => openSimple('drink', d.id) }); }
   return P;
 }
 const cardHTML = (p) => `<article class="card"><${p.tag ? 'span class="tag"' : 'span hidden'}>${p.tag || ''}</span>
@@ -58,19 +58,19 @@ function home() {
   const list = P.filter((p) => (cat === 'all' || p.cat === cat) && (!qq || (p.name + ' ' + p.sub).toLowerCase().includes(qq)));
   const S = bannerSlides(); bIdx %= S.length;
   const cats = [['all', './img/family.webp'], ['fries', './img/bowl.webp'], ['juices', './img/can-berry.webp'], ['sauces', './img/sauce-ketchup.webp'], ['seasonings', './img/jar-bbq.webp'], ['combos', './img/box.webp']];
-  const popular = P.filter((p) => p.cat === 'combos' || p.cat === 'fries');
+  const SEC = ['combos', 'fries', 'juices', 'sauces', 'seasonings'];
+  const block = (c, items) => items.length ? `<section class="msec" id="sec-${c}"><div class="h2row"><h2>${t(c === 'combos' ? 'combosTitle' : c)}</h2>${c === 'combos' ? '' : `<span class="cnt">${items.length}</span>`}</div>${c === 'combos' ? `<div class="rail">${items.map(cardHTML).join('')}</div>` : `<div class="grid">${items.map(cardHTML).join('')}</div>`}</section>` : '';
+  const body = qq ? `<div class="grid">${list.map(cardHTML).join('') || `<p class="empty">—</p>`}</div>`
+    : SEC.filter((c) => cat === 'all' || cat === c).map((c) => block(c, P.filter((p) => p.cat === c))).join('');
   view.innerHTML = `
     <label class="search">${svg('search')}<input id="q" type="search" value="${esc(q)}" placeholder="${esc(t('search'))}" autocomplete="off"></label>
-    ${qq ? '' : `<div class="ban" id="ban">${S.map((s, i) => `<div class="ban__s ${i === bIdx ? 'on' : ''}"><div class="ban__txt"><b>${esc(s.title)}</b>${s.text ? `<span>${esc(s.text)}</span>` : ''}${s.go ? `<button class="btn btn--ink" data-open="${s.go}">${t('order')}</button>` : s.price ? `<span class="pill price">${money(s.price)}</span>` : ''}</div>${s.video ? `<video src="${esc(s.media)}" muted loop playsinline autoplay></video>` : `<img src="${esc(s.media)}" alt="">`}</div>`).join('')}<div class="ban__dots">${S.map((_, i) => `<i class="${i === bIdx ? 'on' : ''}"></i>`).join('')}</div></div>`}
+    ${qq ? '' : `<div class="ban" id="ban">${S.map((s, i) => `<div class="ban__s ${i === bIdx ? 'on' : ''}"><div class="ban__txt"><b>${esc(s.title)}</b>${s.text ? `<span>${esc(s.text)}</span>` : ''}${s.go ? `<button class="btn btn--ink" data-open="${s.go}">${t('order')}</button>` : s.price ? `<span class="pill price">${money(s.price)}</span>` : ''}</div><div class="ban__pic">${s.video ? `<video src="${esc(s.media)}" muted loop playsinline autoplay></video>` : `<img src="${esc(s.media)}" alt="">`}</div></div>`).join('')}<div class="ban__dots">${S.map((_, i) => `<i class="${i === bIdx ? 'on' : ''}"></i>`).join('')}</div></div>`}
     <div class="cats">${cats.map(([id, img]) => `<button class="cat ${cat === id ? 'on' : ''}" data-cat="${id}"><i><img src="${img}" alt=""></i>${t(id)}</button>`).join('')}</div>
-    ${cat === 'all' && !qq ? `<div class="h2row"><h2>${t('popular')}</h2><button data-tab="menu">${t('viewAll')}</button></div><div class="rail">${popular.map(cardHTML).join('')}</div>
-      <div class="offer"><div><small>${t('juices')}</small><b>${t('juiceTitle')}</b><button class="btn btn--ink" data-open="drink:berry">${t('order')}</button></div><img src="./img/drinks.webp" alt=""></div>` : ''}
-    <div class="h2row"><h2>${t(cat === 'all' ? 'menu' : cat)}</h2></div>
-    <div class="grid">${list.map(cardHTML).join('') || `<p class="empty">—</p>`}</div>`;
+    ${body}`;
   const inp = $('#q'); inp.oninput = () => { q = inp.value; const pos = inp.selectionStart; home(); const n = $('#q'); n.focus(); n.setSelectionRange(pos, pos); };
   clearInterval(bTimer); if ($('#ban')) bTimer = setInterval(() => { const s = [...document.querySelectorAll('.ban__s')]; if (!s.length) return; bIdx = (bIdx + 1) % s.length; s.forEach((e, i) => e.classList.toggle('on', i === bIdx)); document.querySelectorAll('.ban__dots i').forEach((e, i) => e.classList.toggle('on', i === bIdx)); }, 4500);
 }
-function menuTab() { cat = cat === 'all' ? 'fries' : cat; home(); }
+function menuTab() { cat = 'all'; home(); setTimeout(() => document.getElementById('sec-fries')?.scrollIntoView({ behavior: 'smooth' }), 60); }
 function ordersTab() {
   const O = myOrders();
   view.innerHTML = `<div class="h2row"><h2>${t('ordersTab')}</h2></div>` + (O.length ? `<div class="olist">${O.map((o) => `<button data-track="${o.ref}"><span><b>№ ${o.number}</b><br><small>${new Date(o.at).toLocaleString(lang === 'ar' ? 'ar' : lang === 'uz' ? 'uz-Latn' : lang)}</small></span><span class="pill" data-st="${o.ref}">…</span></button>`).join('')}</div>`

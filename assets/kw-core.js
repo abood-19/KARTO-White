@@ -52,7 +52,7 @@ const T = {
   appCta: ['Ilovada buyurtma bering', 'Закажите в приложении', 'Order in the app', 'اطلب من التطبيق'],
   appLead: ['Oldindan buyurtma bering, navbatsiz oling va buyurtmani kuzating.', 'Закажите заранее, заберите без очереди и следите за заказом онлайн.', 'Order ahead, skip the line and follow your order live.', 'اطلب مسبقًا بدون انتظار وتابع طلبك مباشرة.'],
   openApp: ['Ilovani ochish', 'Открыть приложение', 'Open the app', 'افتح التطبيق'],
-  s1: ['Qarsildoq. Tilla rang. KARTOO.', 'Хрустящий. Золотистый. KARTOO.', 'Crispy. Golden. KARTOO.', 'مقرمشة. ذهبية. KARTOO.'],
+  s1: ['Qarsildoq. Tilla rang. KARTOO.', 'Хрустящий. Золотистый. KARTOO.', 'Crispy. Golden. KARTOO.', 'مقرمشة. ذهبية. KARTOO'],
   s4: ['To‘rt xil sous', 'Четыре соуса', 'Four sauces', 'أربع صلصات'],
   // app
   hello: ['Salom!', 'Привет!', 'Hello!', 'أهلًا!'],
