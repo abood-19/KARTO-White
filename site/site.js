@@ -104,7 +104,7 @@ function juices(anim) {
   $('#jfmt').innerHTML = FORMATS.map((m) => `<button class="${m === jFmt ? 'on' : ''}" data-f="${m}">${t(m)}</button>`).join('');
   $('#jdots').innerHTML = FLAVORS.map((x, i) => `<button class="${i === jIdx ? 'on' : ''}" data-j="${i}" aria-label="${t('fl_' + x.id)}"></button>`).join('');
   const pic = $('#jpic'); const old = pic.querySelector('img');
-  const put = () => { pic.innerHTML = d ? `<img src="${d.img.replace("/img/", "/img/t-")}" alt="${esc(L(d.name))}" class="swap">` : ''; requestAnimationFrame(() => requestAnimationFrame(() => pic.querySelector('img')?.classList.remove('swap'))); };
+  const put = () => { pic.innerHTML = d ? `<img src="${d.img}" alt="${esc(L(d.name))}" class="swap">` : ''; requestAnimationFrame(() => requestAnimationFrame(() => pic.querySelector('img')?.classList.remove('swap'))); };
   if (old && anim) { old.classList.add('swap'); setTimeout(put, 260); } else put();
   $('#jname').textContent = d ? L(d.name) : ''; $('#jprice').innerHTML = d ? money(d.price) : '';
   $('#jadd').href = d ? `${APP}?go=drink&id=${d.id}` : APP;

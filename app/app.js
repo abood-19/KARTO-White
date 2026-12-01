@@ -150,7 +150,7 @@ function drawJuice(anim) {
   $('#jD').innerHTML = FLAVORS.map((x, i) => `<button class="${i === J.f ? 'on' : ''}" data-jd="${i}" aria-label="${t('fl_' + x.id)}"></button>`).join('');
   $('#jF').innerHTML = FORMATS.map((m) => `<button class="${m === J.fmt ? 'on' : ''}" data-jm="${m}">${t(m)}</button>`).join('');
   const pic = $('#jP'), old = pic.querySelector('img');
-  const put = () => { pic.innerHTML = d ? `<img src="${d.img.replace("/img/", "/img/t-")}" alt="${esc(L(d.name))}" class="swap">` : ''; requestAnimationFrame(() => requestAnimationFrame(() => pic.querySelector('img')?.classList.remove('swap'))); };
+  const put = () => { pic.innerHTML = d ? `<img src="${d.img}" alt="${esc(L(d.name))}" class="swap">` : ''; requestAnimationFrame(() => requestAnimationFrame(() => pic.querySelector('img')?.classList.remove('swap'))); };
   if (old && anim) { old.classList.add('swap'); setTimeout(put, 240); } else put();
   $('#jN').textContent = d ? L(d.name) : '';
   $('#jQ').textContent = J.qty;

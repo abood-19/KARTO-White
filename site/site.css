@@ -103,5 +103,4 @@
 .foot__in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .foot img{height:70px;width:auto}
 .foot p{color:var(--ink2);margin:0;font-size:14px}
-.banner__s img,.steps img,.pack img{mix-blend-mode:multiply}
 .jshow .kicker{color:inherit;opacity:.75}
