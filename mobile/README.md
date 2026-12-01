@@ -19,4 +19,4 @@ window.KARTO_API = "https://karto.uz";
 3. Xcode opens → Product → Archive → upload to App Store Connect.
 
 ## Icons and splash
-`www/icon-512.png` is the KARTO icon. Generate all sizes with `npx @capacitor/assets generate --iconBackgroundColor '#E6AC45'` after placing a 1024px icon at `assets/icon.png`.
+`www/icon-512.png` is the KARTO icon. Generate all sizes with `npx @capacitor/assets generate --iconBackgroundColor '#F4BE2E'` after placing a 1024px icon at `assets/icon.png`.

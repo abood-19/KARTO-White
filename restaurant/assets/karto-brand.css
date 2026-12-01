@@ -1,11 +1,11 @@
-/* KARTO WHITE identity: white + cream, chocolate/farm-soil, fried-potato gold with crinkle texture */
+/* KARTO WHITE identity: white + cream, chocolate/farm-soil, clean fried-potato gold */
 @import url("karto-fonts.css");
 :root{
   --cream:#FFFFFF;--cream-d:#F7F2E6;--paper:#FFFFFF;--line:#EDE5D3;--line-2:#E8DFC9;
   --green:#49352A;--green-l:#6B5243;--green-d:#2E211A;
-  --yellow:#E6AC45;--yellow-l:#F3E3BD;--orange:#D99A3A;--orange-d:#B9772A;--red:#49352A;--red-d:#2E211A;
+  --yellow:#F4BE2E;--yellow-l:#F3E3BD;--orange:#D99A3A;--orange-d:#B9772A;--red:#49352A;--red-d:#2E211A;
   --ink:#2E211A;--ink-2:#7A6656;
-  --gold-a:#F2C66A;--gold-b:#E6AC45;--gold-c:#C98A2C;
+  --gold-a:#F2C66A;--gold-b:#F4BE2E;--gold-c:#C98A2C;
   --soft:0 18px 40px -24px rgba(46,33,26,.35);--pop:0 12px 26px -16px rgba(46,33,26,.4);
   --display:"Baloo 2","Lalezar","Nunito",system-ui,sans-serif;
   --body:"Nunito","Tajawal",system-ui,sans-serif;
@@ -66,7 +66,7 @@ img{max-width:100%}
 
 /* staff screens */
 .st{background:#fff!important}
-.st-login{background:radial-gradient(circle at 15% 10%,#FFF1CF 0,transparent 45%),radial-gradient(circle at 90% 90%,#FFF4DA 0,transparent 40%),#fff!important}
+
 .st-login__card,.kl-box{background:#fff!important;border:1px solid var(--line)!important;box-shadow:0 30px 60px -30px rgba(80,50,10,.35)!important}
 /* TV: white & clear */
 .tv-size{background:#fff!important;color:var(--ink)!important;border:1.5px solid var(--line-2)!important;box-shadow:var(--soft)}
@@ -165,13 +165,13 @@ html body .acc-btns.in-side button:hover{background:#F3E3BD!important}
 :root{
   --white:#FFFFFF;--cream:#FFFFFF;--cream-2:#E8DFC9;--cream-l:#F7F2E6;
   --choco:#49352A;--choco-d:#2E211A;--choco-l:#6B5243;--soil:#3B2A20;
-  --gold:#E6AC45;--gold-l:#F6D58A;--gold-d:#B9772A;
+  --gold:#F4BE2E;--gold-l:#FCE7A6;--gold-d:#D99A1E;
   --green:#49352A;--green-l:#6B5243;--green-d:#2E211A;--red:#49352A;--red-d:#2E211A;
-  --yellow:#E6AC45;--yellow-l:#F3E3BD;--orange:#D99A3A;--orange-d:#B9772A;
+  --yellow:#F4BE2E;--yellow-l:#F3E3BD;--orange:#D99A3A;--orange-d:#B9772A;
   --ink:#2E211A;--ink-2:#7A6656;--line:#EDE5D3;--line-2:#E8DFC9;
-  --fry:radial-gradient(120% 90% at 30% 20%,#FBE3A0 0,#EDB957 45%,#D9952E 80%,#B9772A 100%);
-  --crinkle:repeating-linear-gradient(100deg,rgba(185,119,42,0) 0 9px,rgba(185,119,42,.28) 9px 11px,rgba(255,243,207,.35) 11px 13px,rgba(185,119,42,0) 13px 22px);
-  --soil-tex:radial-gradient(circle at 20% 30%,rgba(255,255,255,.05) 0 2px,transparent 3px),radial-gradient(circle at 70% 60%,rgba(0,0,0,.12) 0 2px,transparent 3px),radial-gradient(circle at 40% 80%,rgba(255,255,255,.04) 0 1.5px,transparent 2.5px);
+  --fry:linear-gradient(#F4BE2E,#F4BE2E);
+  --crinkle:linear-gradient(transparent,transparent);
+  --soil-tex:linear-gradient(transparent,transparent);
 }
 .logo__word,.kl-logo{background-image:url("kartoo-logo.png")!important;width:1.18em!important;height:1em!important}
 .kl-logo{width:76px!important;height:64px!important}
@@ -189,7 +189,7 @@ html body .acc-btns.in-side button:hover{background:#F3E3BD!important}
 .hero::before{background:radial-gradient(closest-side,#F6D58A 0,rgba(246,213,138,.55) 45%,rgba(232,223,201,0) 100%)!important;opacity:.9}
 .hero__blob{background:var(--cream-2)!important}
 .hero h1,.hero__title{color:var(--choco)!important}
-.hero em,.hero i{background:var(--crinkle),var(--fry);-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important}
+.hero em,.hero i{color:#E8A91C!important;text-shadow:none!important}
 /* marquee & footer = farm soil */
 .marquee{background:var(--soil-tex),linear-gradient(180deg,#49352A,#3B2A20)!important;background-size:14px 14px,auto!important}
 .footer{background:var(--soil-tex),linear-gradient(180deg,#49352A 0,#2E211A 100%)!important;background-size:16px 16px,auto!important;color:#F7F2E6!important;position:relative}
@@ -203,7 +203,17 @@ html body .acc-btns.in-side button:hover{background:#F3E3BD!important}
 .kds__col--prep{border-top-color:var(--gold-d)!important}.kds__col--ready{border-top-color:var(--choco)!important}
 .tv__col--ready{background:linear-gradient(180deg,#F7F2E6,#F3E3BD)!important}
 .tv__col--ready .tv__nums span{background:var(--choco)!important}
-.st-login{background:radial-gradient(circle at 15% 10%,#F3E3BD 0,transparent 45%),radial-gradient(circle at 90% 90%,#E8DFC9 0,transparent 40%),#fff!important}
+
 .addon,.opt,.size-card,.combo,.list-card,.card,.tiles .tile,.kds-card{border-color:var(--line-2)!important}
 ::selection{background:#F3E3BD;color:#2E211A}
 img[src*="karto-face"]{display:none!important}
+
+/* clean fries-gold buttons everywhere: solid colour, crisp text, no stripes */
+.btn--yellow,.tiles .tile.t2,.app__tabs a.on,.tabbar a.active,button[class*=yellow],[class*=btn][class*=gold]{background:#F4BE2E!important;background-image:none!important;color:#2E211A!important;border:0!important;box-shadow:0 10px 22px -12px rgba(217,154,30,.85)!important;text-shadow:none!important;filter:none!important}
+.btn--yellow:hover,button[class*=yellow]:hover{background:#FFCB3D!important}
+.nav::after,.app__top::after,.st-bar::after,.kl-top::after{height:3px!important;background:#F4BE2E!important}
+.footer::before{height:4px!important;background:#F4BE2E!important}
+.langs button{color:#3A2417!important}
+.langs button[aria-pressed=true]{background:#F4BE2E!important;color:#2E211A!important}
+.st-login,body:has(.st-login){background:#fff!important;background-image:none!important}
+.kl-center{background:#fff!important;background-image:none!important}.kl-center .kl-box{box-shadow:0 30px 70px -40px rgba(46,33,26,.45)!important}

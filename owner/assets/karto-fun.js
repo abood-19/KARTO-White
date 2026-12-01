@@ -30,10 +30,10 @@
 .ksn__top{width:100%;max-width:560px;display:flex;align-items:center;gap:10px;padding:12px 16px;box-sizing:border-box}
 .ksn__top img{height:40px}.ksn__top b{font:800 22px/1 var(--display,sans-serif);color:#49352A}.ksn__sc{margin-inline-start:auto;font-weight:900;background:#FFF3D6;border-radius:999px;padding:6px 12px;direction:ltr}
 .ksn__x{border:0;background:#49352A;color:#fff;border-radius:999px;width:38px;height:38px;font-size:18px;cursor:pointer}
-.ksn__board{position:relative}.ksn canvas{display:block;border-radius:24px;box-shadow:0 0 0 4px #E6AC45,0 24px 44px -22px rgba(73,53,42,.55);touch-action:none}.ksn__start{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;background:rgba(255,255,255,.82);border-radius:24px;cursor:pointer;transition:opacity .25s}.ksn__start.off{opacity:0;pointer-events:none}.ksn__start img{width:84px;animation:ksnB 1.2s ease-in-out infinite}.ksn__start b{font:800 20px/1.2 var(--display,sans-serif);color:#49352A;text-align:center;padding:0 16px}@keyframes ksnB{50%{transform:translateY(-8px) rotate(-4deg)}}
+.ksn__board{position:relative}.ksn canvas{display:block;border-radius:24px;box-shadow:0 0 0 4px #F4BE2E,0 24px 44px -22px rgba(73,53,42,.55);touch-action:none}.ksn__start{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;background:rgba(255,255,255,.82);border-radius:24px;cursor:pointer;transition:opacity .25s}.ksn__start.off{opacity:0;pointer-events:none}.ksn__start img{width:84px;animation:ksnB 1.2s ease-in-out infinite}.ksn__start b{font:800 20px/1.2 var(--display,sans-serif);color:#49352A;text-align:center;padding:0 16px}@keyframes ksnB{50%{transform:translateY(-8px) rotate(-4deg)}}
 .ksn__msg{font-weight:800;margin:12px 16px 4px;text-align:center;min-height:22px}
 .ksn__pad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;margin:8px 0 16px;direction:ltr}
-.ksn__pad button{height:58px;border:0;border-radius:18px;background:linear-gradient(#FFD84D,#E6AC45);font-size:24px;font-weight:900;color:#2E211A;cursor:pointer;box-shadow:0 4px 0 #C98A2C;touch-action:manipulation}
+.ksn__pad button{height:58px;border:0;border-radius:18px;background:linear-gradient(#FFD84D,#F4BE2E);font-size:24px;font-weight:900;color:#2E211A;cursor:pointer;box-shadow:0 4px 0 #C98A2C;touch-action:manipulation}
 .ksn__pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #C98A2C}
 .ksn__pad .e{visibility:hidden}
 .kgame-btn{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0;border:0;border-radius:18px;padding:14px 16px;background:linear-gradient(90deg,#FFF1C6,#FFD84D);color:#2E211A;font:800 15px/1.3 system-ui,sans-serif;cursor:pointer;text-align:start}
@@ -92,7 +92,7 @@ body.kf-bottle .addon--f-can,body.kf-bottle .addon--f-pouch,body.kf-can .addon--
       if (grow) { grow--; } else { snake.pop(); }
       if (h.x === food.x && h.y === food.y) {
         const pts = food.k === 'sauce' ? 3 : 1; score += pts; grow += pts === 3 ? 2 : 1; o.querySelector('[data-s]').textContent = score;
-        for (let i = 0; i < 14; i++) parts.push({ x: (h.x + .5) * C, y: (h.y + .5) * C, vx: (Math.random() - .5) * 5, vy: (Math.random() - .5) * 5, l: 1, c: Math.random() < .5 ? '#E6AC45' : '#49352A' });
+        for (let i = 0; i < 14; i++) parts.push({ x: (h.x + .5) * C, y: (h.y + .5) * C, vx: (Math.random() - .5) * 5, vy: (Math.random() - .5) * 5, l: 1, c: Math.random() < .5 ? '#F4BE2E' : '#49352A' });
         food = place(); step = Math.max(85, step - 3.5); if (navigator.vibrate) navigator.vibrate(12);
       }
     };
